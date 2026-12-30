@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Journey 🌷🌻 — Personal Life Journal & Planner</title>
+  
+  <!-- Google Fonts: Playfair Display, DM Sans, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            quote: ['"Cormorant Garamond"', 'serif'],
+          },
+          colors: {
+            cream: '#FAF7F2',
+            beige: '#F2ECE1',
+            sand: '#E6DEC8',
+            sage: {
+              light: '#DCE5E0',
+              DEFAULT: '#8DA399',
+              dark: '#6B8E7E',
+            },
+            dusty: {
+              light: '#F4E4E7',
+              DEFAULT: '#D9A7B0',
+              dark: '#B87D88',
+            },
+            olive: {
+              light: '#E3E7DF',
+              DEFAULT: '#6C7A5C',
+              dark: '#525E45',
+            },
+            charcoal: '#2E312E',
+            darkbg: '#1C1E1C',
+            darkcard: '#252825',
+            darkborder: '#343834',
+          },
+          boxShadow: {
+            soft: '0 8px 30px -6px rgba(108, 122, 92, 0.08)',
+            card: '0 4px 20px -2px rgba(46, 49, 46, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --accent-primary: #6B8E7E;
+      --accent-soft: #DCE5E0;
+      --accent-secondary: #D9A7B0;
+    }
+    [data-palette="rose"] {
+      --accent-primary: #B87D88;
+      --accent-soft: #F4E4E7;
+      --accent-secondary: #8DA399;
+    }
+    [data-palette="olive"] {
+      --accent-primary: #6C7A5C;
+      --accent-soft: #E3E7DF;
+      --accent-secondary: #D9A7B0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .accent-bg { background-color: var(--accent-primary) !important; }
+    .accent-bg-soft { background-color: var(--accent-soft) !important; }
+    .accent-text { color: var(--accent-primary) !important; }
+    .accent-border { border-color: var(--accent-primary) !important; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(141, 163, 153, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(107, 142, 126, 0.6);
+    }
+
+    /* Gentle Fade In */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Checkbox */
+    .custom-check {
+      appearance: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 0.45rem;
+      border: 1.5px solid #8DA399;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .custom-check:checked {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+    .custom-check:checked::before {
+      content: "✓";
+      color: white;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal dark:bg-darkbg dark:text-[#EDEAE4] min-h-screen flex flex-col md:flex-row selection:bg-sage-light selection:text-charcoal">
+
+  <!-- Toast / Message Banner (No alert() ever!) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 md:px-0"></div>
+
+  <!-- Gentle Reminder Banner -->
+  <div id="reminder-banner" class="hidden fixed bottom-20 md:bottom-6 right-4 z-40 max-w-sm bg-white dark:bg-darkcard border border-sand dark:border-darkborder rounded-2xl p-4 shadow-soft animate-fade-slide">
+    <div class="flex items-start gap-3">
+      <span class="text-xl">🌻</span>
+      <div class="flex-1">
+        <p class="text-xs font-semibold uppercase tracking-wider accent-text">Gentle Reminder</p>
+        <p id="reminder-text" class="text-sm mt-0.5 text-charcoal/85 dark:text-stone-300">Waktunya istirahat sejenak atau menulis jurnal malam hari ini.</p>
+      </div>
+      <button onclick="dismissReminder()" class="p-1 text-stone-400 hover:text-stone-600 rounded-lg">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- DESKTOP LEFT SIDEBAR -->
+  <aside class="hidden md:flex md:w-68 lg:w-72 md:flex-col md:fixed md:inset-y-0 bg-beige/70 dark:bg-darkcard/90 backdrop-blur-md border-r border-sand/80 dark:border-darkborder p-6 z-30">
+    <!-- Brand Header -->
+    <div class="mb-7">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl accent-bg-soft flex items-center justify-center text-xl shadow-sm">
+          🌷
+        </div>
+        <div>
+          <h1 class="font-serif text-xl font-bold tracking-tight text-charcoal dark:text-cream">My Journey <span class="text-base">🌻</span></h1>
+          <p class="text-[11px] text-stone-500 dark:text-stone-400">Your Personal Space</p>
+        </div>
+      </div>
+      <p class="font-quote italic text-sm text-stone-600 dark:text-stone-300 mt-3 leading-snug">
+        "A little space to plan your life and grow at your own pace."
+      </p>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="flex-1 space-y-1.5 overflow-y-auto pr-1" id="desktop-nav">
+      <!-- Populated by JS -->
+    </nav>
+
+    <!-- User Profile & Sync Pill -->
+    <div class="mt-6 pt-4 border-t border-sand dark:border-darkborder">
+      <div class="flex items-center justify-between bg-cream/90 dark:bg-darkbg/80 p-3 rounded-2xl border border-sand/60 dark:border-darkborder">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="sidebar-avatar" class="w-8 h-8 rounded-full accent-bg text-white flex items-center justify-center font-serif font-semibold text-sm shrink-0">
+            A
+          </div>
+          <div class="truncate">
+            <p id="sidebar-username" class="text-sm font-semibold truncate">Alya's Space</p>
+            <p class="text-[11px] text-sage-dark dark:text-sage flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span> Saved locally
+            </p>
+          </div>
+        </div>
+        <button onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="p-2 rounded-xl hover:bg-beige dark:hover:bg-darkcard text-stone-600 dark:text-stone-300 transition">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MOBILE TOP HEADER -->
+  <header class="md:hidden sticky top-0 z-30 bg-cream/90 dark:bg-darkbg/90 backdrop-blur-md border-b border-sand/70 dark:border-darkborder px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="text-xl">🌷</span>
+      <div>
+        <h1 class="font-serif text-lg font-bold leading-none">My Journey 🌻</h1>
+        <p class="text-[10px] text-stone-500 dark:text-stone-400 mt-0.5">Grow at your own pace</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button onclick="toggleTheme()" class="p-2 rounded-xl bg-beige/70 dark:bg-darkcard text-stone-600 dark:text-stone-300">
+        <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+      </button>
+      <button onclick="navigate('settings')" class="p-2 rounded-xl bg-beige/70 dark:bg-darkcard text-stone-600 dark:text-stone-300">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 md:pl-68 lg:pl-72 pb-24 md:pb-10">
+    <div id="app-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-6 md:py-8">
+      <!-- Dynamic Page Content Rendered Here -->
+    </div>
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-darkcard/95 backdrop-blur-md border-t border-sand dark:border-darkborder px-2 py-1.5 flex justify-around items-center">
+    <button onclick="navigate('dashboard')" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-xs font-medium transition">
+      <i data-lucide="home" class="w-5 h-5 mb-0.5"></i>
+      <span>Today</span>
+    </button>
+    <button onclick="navigate('schedule')" data-nav="schedule" class="mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-xs font-medium transition">
+      <i data-lucide="calendar" class="w-5 h-5 mb-0.5"></i>
+      <span>Schedule</span>
+    </button>
+    <button onclick="navigate('goals')" data-nav="goals" class="mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-xs font-medium transition">
+      <i data-lucide="target" class="w-5 h-5 mb-0.5"></i>
+      <span>Goals</span>
+    </button>
+    <button onclick="navigate('journal')" data-nav="journal" class="mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-xs font-medium transition">
+      <i data-lucide="book-open" class="w-5 h-5 mb-0.5"></i>
+      <span>Journal</span>
+    </button>
+    <button onclick="toggleMobileMore()" id="mobile-more-btn" class="mobile-nav-btn flex flex-col items-center p-2 rounded-xl text-xs font-medium transition">
+      <i data-lucide="grid" class="w-5 h-5 mb-0.5"></i>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- MOBILE "MORE" DRAWER -->
+  <div id="mobile-more-drawer" class="hidden fixed inset-0 z-40 bg-black/30 backdrop-blur-xs md:hidden" onclick="toggleMobileMore()">
+    <div class="absolute bottom-16 inset-x-3 bg-cream dark:bg-darkcard rounded-3xl p-5 border border-sand dark:border-darkborder shadow-xl animate-fade-slide" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-3">
+        <p class="font-serif font-semibold text-base">Explore Your Space 🌿</p>
+        <button onclick="toggleMobileMore()" class="p-1.5 rounded-full bg-beige dark:bg-darkbg">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="navigate('habits'); toggleMobileMore()" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-darkbg border border-sand/60 dark:border-darkborder text-left">
+          <span class="text-lg">🌱</span>
+          <div>
+            <p class="text-sm font-semibold">Habit Tracker</p>
+            <p class="text-[11px] text-stone-500">Gentle consistency</p>
+          </div>
+        </button>
+        <button onclick="navigate('progress'); toggleMobileMore()" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-darkbg border border-sand/60 dark:border-darkborder text-left">
+          <span class="text-lg">📈</span>
+          <div>
+            <p class="text-sm font-semibold">My Progress</p>
+            <p class="text-[11px] text-stone-500">Growth & charts</p>
+          </div>
+        </button>
+        <button onclick="navigate('memories'); toggleMobileMore()" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-darkbg border border-sand/60 dark:border-darkborder text-left">
+          <span class="text-lg">📸</span>
+          <div>
+            <p class="text-sm font-semibold">Memory Lane</p>
+            <p class="text-[11px] text-stone-500">Cozy scrapbook</p>
+          </div>
+        </button>
+        <button onclick="navigate('settings'); toggleMobileMore()" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-darkbg border border-sand/60 dark:border-darkborder text-left">
+          <span class="text-lg">⚙️</span>
+          <div>
+            <p class="text-sm font-semibold">Settings</p>
+            <p class="text-[11px] text-stone-500">Theme & backup</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIVERSAL MODAL CONTAINER -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="closeModal()">
+    <div id="modal-box" class="bg-cream dark:bg-darkcard w-full max-w-lg rounded-3xl border border-sand dark:border-darkborder p-6 shadow-2xl animate-fade-slide my-auto" onclick="event.stopPropagation()">
+      <!-- Modal content injected here -->
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // STATE MANAGEMENT & DEFAULT SAMPLE DATA
+    // ==========================================
+    const STORAGE_KEY = 'my_journey_planner_v1';
+
+    const getTodayISO = () => {
+      const d = new Date();
+      return d.toISOString().split('T')[0];
+    };
+
+    const getOffsetDateISO = (daysOffset) => {
+      const d = new Date();
+      d.setDate(d.getDate() + daysOffset);
+      return d.toISOString().split('T')[0];
+    };
+
+    const defaultData = {
+      settings: {
+        userName: "Alya",
+        theme: "light",
+        palette: "sage", // sage | rose | olive
+        timeFormat: "24", // 24 | 12
+        weekStart: "monday",
+        reminders: true,
+        todayFocus: "Menjadi lebih disiplin, menikmati proses belajar, dan menyelesaikan hal-hal kecil dengan tenang.",
+        quickNote: "Hari ini cukup fokus di pelajaran Geografi. Jangan lupa istirahat mata setelah belajar sore 🌿"
+      },
+      priorities: [
+        { id: 'p1', text: 'Belajar Geografi (Bab Litosfer)', done: true, date: getTodayISO() },
+        { id: 'p2', text: 'Membaca buku 15 menit', done: true, date: getTodayISO() },
+        { id: 'p3', text: 'Merapikan meja belajar', done: false, date: getTodayISO() },
+        { id: 'p4', text: 'Menulis jurnal malam sebelum tidur', done: false, date: getTodayISO() }
+      ],
+      schedules: [
+        { id: 's1', date: getTodayISO(), startTime: '04:30', endTime: '05:30', title: 'Bangun, ibadah & persiapan pagi', category: 'Personal', notes: 'Minum air putih hangat dan peregangan ringan', recurring: true, done: true },
+        { id: 's2', date: getTodayISO(), startTime: '07:00', endTime: '15:00', title: 'Kegiatan Sekolah', category: 'School', notes: 'Fokus mencatat poin penting di kelas', recurring: true, done: true },
+        { id: 's3', date: getTodayISO(), startTime: '15:30', endTime: '16:30', title: 'Istirahat & menikmati teh sore', category: 'Health & Wellness', notes: 'Jauhkan gadget sebentar', recurring: false, done: true },
+        { id: 's4', date: getTodayISO(), startTime: '16:30', endTime: '17:30', title: 'Belajar Geografi & merangkum', category: 'Study', notes: 'Baca 1 subbab dan buat mindmap kecil', recurring: false, done: false },
+        { id: 's5', date: getTodayISO(), startTime: '19:00', endTime: '20:00', title: 'Mengerjakan tugas sekolah', category: 'Study', notes: 'Cicil tugas agar tidak menumpuk', recurring: false, done: false },
+        { id: 's6', date: getTodayISO(), startTime: '20:30', endTime: '21:00', title: 'Night Reflection & Journaling', category: 'Personal', notes: 'Tulis 3 hal yang disyukuri hari ini', recurring: true, done: false },
+        { id: 's7', date: getOffsetDateISO(1), startTime: '16:00', endTime: '17:00', title: 'Latihan menggambar sketsa bunga', category: 'Leisure', notes: 'Eksplorasi warna pastel', recurring: false, done: false }
+      ],
+      goals: [
+        {
+          id: 'g-year-1',
+          period: 'yearly',
+          title: 'Meningkatkan kemampuan akademik & konsistensi belajar',
+          description: 'Membangun kebiasaan belajar yang tenang, terstruktur, dan memahami materi secara mendalam sepanjang tahun.',
+          category: 'Academic',
+          deadline: `${new Date().getFullYear()}-12-31`,
+          priority: 'High',
+          progress: 45,
+          parentId: null,
+          subtasks: [
+            { id: 'st1', text: 'Membuat jadwal belajar rutin yang fleksibel', done: true },
+            { id: 'st2', text: 'Menguasai materi inti semester ini', done: false }
+          ]
+        },
+        {
+          id: 'g-year-2',
+          period: 'yearly',
+          title: 'Menumbuhkan kreativitas & lebih percaya diri',
+          description: 'Berani mencoba hal baru seperti ilustrasi digital dan mencatat perjalanan diri.',
+          category: 'Personal',
+          deadline: `${new Date().getFullYear()}-12-31`,
+          priority: 'Medium',
+          progress: 60,
+          parentId: null,
+          subtasks: [
+            { id: 'st3', text: 'Menyelesaikan 1 sketchbook penuh', done: false }
+          ]
+        },
+        {
+          id: 'g-month-1',
+          period: 'monthly',
+          title: 'Memahami materi Geografi secara menyeluruh',
+          description: 'Menyelesaikan rangkuman dan latihan soal Geografi bulan ini.',
+          category: 'Academic',
+          deadline: getOffsetDateISO(18),
+          priority: 'High',
+          progress: 55,
+          parentId: 'g-year-1',
+          subtasks: [
+            { id: 'st4', text: 'Rangkum Bab 1 & Bab 2', done: true },
+            { id: 'st5', text: 'Latihan soal evaluasi', done: false }
+          ]
+        },
+        {
+          id: 'g-month-2',
+          period: 'monthly',
+          title: 'Menyelesaikan satu buku fiksi/pengembangan diri',
+          description: 'Membaca santai minimal 15 menit setiap hari sebelum tidur.',
+          category: 'Reading',
+          deadline: getOffsetDateISO(20),
+          priority: 'Medium',
+          progress: 70,
+          parentId: 'g-year-2',
+          subtasks: [
+            { id: 'st6', text: 'Baca 100 halaman pertama', done: true },
+            { id: 'st7', text: 'Catat kutipan favorit di Learning Log', done: false }
+          ]
+        },
+        {
+          id: 'g-week-1',
+          period: 'weekly',
+          title: 'Mempelajari dua bab Geografi & menyelesaikan semua tugas',
+          description: 'Fokus mencicil setiap sore agar akhir pekan bisa beristirahat penuh.',
+          category: 'Academic',
+          deadline: getOffsetDateISO(4),
+          priority: 'High',
+          progress: 50,
+          parentId: 'g-month-1',
+          subtasks: [
+            { id: 'st8', text: 'Selesaikan catatan Bab 1', done: true },
+            { id: 'st9', text: 'Pelajari Bab 2 bagian awal', done: false }
+          ]
+        },
+        {
+          id: 'g-day-1',
+          period: 'daily',
+          title: 'Membaca dan memahami satu subbab Geografi hari ini',
+          description: 'Cukup 45 menit fokus tanpa distraksi ponsel.',
+          category: 'Academic',
+          deadline: getTodayISO(),
+          priority: 'High',
+          progress: 50,
+          parentId: 'g-week-1',
+          subtasks: [
+            { id: 'st10', text: 'Baca subbab dengan stabilo', done: true },
+            { id: 'st11', text: 'Tulis 3 poin kesimpulan', done: false }
+          ]
+        },
+        {
+          id: 'g-custom-1',
+          period: 'custom',
+          customLabel: '14 Days Challenge',
+          title: 'Detox media sosial 1 jam sebelum tidur',
+          description: 'Mengganti waktu scrolling dengan membaca buku atau menulis jurnal malam.',
+          category: 'Habits',
+          deadline: getOffsetDateISO(10),
+          priority: 'Medium',
+          progress: 40,
+          parentId: 'g-year-2',
+          subtasks: []
+        }
+      ],
+      reflections: {
+        weekly: {
+          bestAchievement: 'Berhasil menyelesaikan semua tugas sekolah tepat waktu tanpa begadang.',
+          unachieved: 'Latihan menggambar baru terlaksana 2 kali dari rencana 3 kali.',
+          reason: 'Hari Rabu cukup lelah setelah kegiatan sekolah yang padat.',
+          nextWeekChange: 'Menjadwalkan sesi menggambar di hari Sabtu pagi saat energi masih penuh.',
+          proudestMoment: 'Tetap tenang dan tidak menyalahkan diri sendiri saat jadwal bergeser.'
+        },
+        yearly: {
+          vision: 'Menjadi pribadi yang lembut pada diri sendiri, konsisten bertumbuh sedikit demi sedikit, dan menikmati setiap proses belajar.',
+          bucketList: [
+            { id: 'b1', text: 'Menyelesaikan 12 buku sepanjang tahun', done: false },
+            { id: 'b2', text: 'Membuat jurnal refleksi selama 100 hari', done: false },
+            { id: 'b3', text: 'Mengunjungi perpustakaan kota atau kafe buku baru', done: true }
+          ],
+          biggestAchievement: '',
+          noticeableChange: '',
+          valuableLesson: '',
+          carryForward: ''
+        }
+      },
+      journals: [
+        {
+          id: 'j1',
+          date: getTodayISO(),
+          type: 'morning',
+          mood: '🌿',
+          moodLabel: 'Tenang & Siap',
+          title: 'Memulai hari dengan langkah kecil',
+          prompts: {
+            feeling: 'Merasa cukup tenang dan segar pagi ini. Tidur semalam cukup nyenyak.',
+            achieve: 'Ingin memahami subbab Geografi dan merapikan meja belajar.',
+            priorities: '1. Belajar Geografi\n2. Membaca buku 15 menit\n3. Merapikan meja',
+            learn: 'Konsep dinamika litosfer dan dampaknya dalam kehidupan.',
+            betterThanYesterday: 'Tidak menunda membuka buku saat sore hari.'
+          },
+          freeText: 'Semoga hari ini berjalan lembut. Tidak perlu sempurna, yang penting hadir sepenuhnya.',
+          private: false
+        },
+        {
+          id: 'j2',
+          date: getOffsetDateISO(-1),
+          type: 'night',
+          mood: '🌻',
+          moodLabel: 'Bersyukur',
+          title: 'Refleksi malam kemarin',
+          prompts: {
+            bestThing: 'Bisa berdiskusi seru saat pelajaran di sekolah dan menikmati sore yang cerah.',
+            accomplished: 'Menyelesaikan catatan ringkas dan membaca 12 halaman buku.',
+            newLearned: 'Belajar teknik mencatat dengan metode Cornell.',
+            challenge: 'Sempat mengantuk di jam 4 sore.',
+            improveTomorrow: 'Istirahat 20 menit dulu sebelum mulai belajar sore.',
+            gratitude: '1. Kesehatan hari ini\n2. Teman yang suportif\n3. Secangkir cokelat hangat malam ini'
+          },
+          freeText: '',
+          private: false
+        },
+        {
+          id: 'j3',
+          date: getOffsetDateISO(-2),
+          type: 'free',
+          mood: '☁️',
+          moodLabel: 'Reflektif',
+          title: 'Catatan kecil tentang bertumbuh',
+          prompts: {},
+          freeText: 'Kadang aku merasa progresku lambat dibandingkan orang lain. Tapi hari ini aku sadar bahwa bunga pun tidak mekar di hari yang sama. Setiap halaman buku yang kubaca dan setiap catatan kecil yang kutulis tetaplah langkah maju.',
+          private: true
+        }
+      ],
+      habits: [
+        { id: 'h1', name: 'Membaca buku 15 menit', icon: '📖', category: 'Reading', completedDates: [getTodayISO(), getOffsetDateISO(-1), getOffsetDateISO(-2), getOffsetDateISO(-4), getOffsetDateISO(-5)] },
+        { id: 'h2', name: 'Belajar mandiri', icon: '✏️', category: 'Study', completedDates: [getTodayISO(), getOffsetDateISO(-1), getOffsetDateISO(-3), getOffsetDateISO(-4)] },
+        { id: 'h3', name: 'Menulis jurnal refleksi', icon: '🌷', category: 'Mindfulness', completedDates: [getOffsetDateISO(-1), getOffsetDateISO(-2), getOffsetDateISO(-3)] },
+        { id: 'h4', name: 'Merapikan kamar & meja', icon: '🪴', category: 'Personal', completedDates: [getOffsetDateISO(-1), getOffsetDateISO(-4)] },
+        { id: 'h5', name: 'Peregangan / olahraga ringan', icon: '🧘‍♀️', category: 'Wellness', completedDates: [getTodayISO(), getOffsetDateISO(-2), getOffsetDateISO(-5)] }
+      ],
+      memories: [
+        {
+          id: 'm1',
+          date: getOffsetDateISO(-3),
+          title: 'Sore Tenang di Meja Belajar',
+          category: 'Little Joys',
+          caption: 'Cahaya matahari sore masuk lewat jendela kamar setelah hujan reda. Rasanya hangat dan damai sekali sambil membaca buku favorit.',
+          image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'm2',
+          date: getOffsetDateISO(-8),
+          title: 'Menyelesaikan Rangkuman Satu Bab Penuh!',
+          category: 'Achievement',
+          caption: 'Awalnya terasa berat, tapi dicicil 25 menit setiap hari akhirnya selesai juga. Bangga sama diri sendiri!',
+          image: 'https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'm3',
+          date: getOffsetDateISO(-14),
+          title: 'Bunga Matahari di Taman Kota',
+          category: 'New Experience',
+          caption: 'Jalan pagi akhir pekan dan menemukan sudut taman penuh bunga mekar. Mengingatkanku untuk selalu menghadap ke arah cahaya.',
+          image: 'https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80'
+        }
+      ],
+      learningLog: [
+        { id: 'l1', date: getTodayISO(), type: 'Materi Pelajaran', title: 'Geografi: Tenaga Endogen & Eksogen', takeaway: 'Perubahan bentuk permukaan bumi terjadi secara perlahan dari dalam maupun luar.' },
+        { id: 'l2', date: getOffsetDateISO(-2), type: 'Buku', title: 'Atomic Habits — James Clear', takeaway: 'Perubahan 1% lebih baik setiap hari jauh lebih berdampak daripada target besar yang langsung membuat lelah.' }
+      ]
+    };
+
+    let appData = loadData();
+    let currentRoute = 'dashboard';
+    let scheduleView = 'daily'; // daily | weekly
+    let selectedScheduleDate = getTodayISO();
+    let scheduleCategoryFilter = 'All';
+    let goalPeriodTab = 'all'; // all | daily | weekly | monthly | yearly | custom
+    let journalMode = 'morning'; // morning | night | free
+    let selectedJournalDate = getTodayISO();
+    let journalSearch = '';
+    let habitMonthOffset = 0;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultData));
+          return JSON.parse(JSON.stringify(defaultData));
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        console.error('Failed to load storage:', e);
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    function saveData(silent = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        if (!silent) showToast('Tersimpan dengan lembut 🌷');
+      } catch (e) {
+        showToast('Penyimpanan penuh. Coba ekspor backup JSON.', 'error');
+      }
+    }
+
+    // ==========================================
+    // UTILITIES & UI HELPERS
+    // ==========================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const icon = type === 'error' ? '🍂' : '🌷';
+      toast.className = 'pointer-events-auto bg-white dark:bg-darkcard border border-sand dark:border-darkborder text-charcoal dark:text-cream px-4 py-3 rounded-2xl shadow-soft flex items-center gap-2.5 text-sm animate-fade-slide';
+      toast.innerHTML = `<span class="text-base">${icon}</span><span class="flex-1">${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
+
+    function formatDisplayDate(isoStr) {
+      const d = new Date(isoStr + 'T00:00:00');
+      return d.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase();
+    }
+
+    function formatShortDate(isoStr) {
+      const d = new Date(isoStr + 'T00:00:00');
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function formatTime(time24) {
+      if (!time24) return '';
+      if (appData.settings.timeFormat === '24') return time24.replace(':', '.');
+      const [h, m] = time24.split(':').map(Number);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const h12 = h % 12 || 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${ampm}`;
+    }
+
+    function getGreeting() {
+      const hour = new Date().getHours();
+      if (hour < 11) return { text: 'Good morning! 🌤️', sub: 'Take a deep breath. A gentle new day awaits you.' };
+      if (hour < 15) return { text: 'Good afternoon! 🌻', sub: 'Pace yourself kindly. Every small step counts.' };
+      if (hour < 19) return { text: 'Good late afternoon! 🌷', sub: 'Pause for a moment and appreciate how far you have come today.' };
+      return { text: 'Good evening! ☁️', sub: "Let's wind down gently and reflect on today." };
+    }
+
+    const dailyQuotes = [
+      "The purpose is not to have a perfect day, but to understand and appreciate every day.",
+      "Plan gently. Grow consistently. Celebrate every little progress.",
+      "Small steps are still progress. You don't have to bloom all at once.",
+      "Rest is not a reward for finishing everything; it is part of the journey.",
+      "Be proud of yourself for showing up today, even in quiet ways."
+    ];
+
+    function getDailyQuote() {
+      const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+      return dailyQuotes[dayOfYear % dailyQuotes.length];
+    }
+
+    const categoryBadges = {
+      'School': 'bg-amber-100/80 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200',
+      'Study': 'bg-sage-light text-sage-dark dark:bg-sage/20 dark:text-sage-light',
+      'Personal': 'bg-dusty-light text-dusty-dark dark:bg-dusty/20 dark:text-dusty-light',
+      'Health & Wellness': 'bg-emerald-100/80 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200',
+      'Family': 'bg-orange-100/80 text-orange-800 dark:bg-orange-900/30 dark:text-orange-200',
+      'Leisure': 'bg-purple-100/80 text-purple-800 dark:bg-purple-900/30 dark:text-purple-200',
+      'Others': 'bg-stone-200/80 text-stone-700 dark:bg-stone-800 dark:text-stone-300',
+      'Academic': 'bg-sage-light text-sage-dark dark:bg-sage/20 dark:text-sage-light',
+      'Skills': 'bg-dusty-light text-dusty-dark dark:bg-dusty/20 dark:text-dusty-light',
+      'Reading': 'bg-amber-100/80 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200',
+      'Habits': 'bg-olive-light text-olive-dark dark:bg-olive/20 dark:text-olive-light'
+    };
+
+    // ==========================================
+    // THEME & NAVIGATION
+    // ==========================================
+    function applySettingsUI() {
+      const html = document.documentElement;
+      if (appData.settings.theme === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+      html.setAttribute('data-palette', appData.settings.palette || 'sage');
+
+      const name = appData.settings.userName || 'My';
+      const usernameEl = document.getElementById('sidebar-username');
+      const avatarEl = document.getElementById('sidebar-avatar');
+      if (usernameEl) usernameEl.textContent = `${name}'s Space`;
+      if (avatarEl) avatarEl.textContent = name.charAt(0).toUpperCase();
+    }
+
+    function toggleTheme() {
+      appData.settings.theme = appData.settings.theme === 'dark' ? 'light' : 'dark';
+      saveData(true);
+      applySettingsUI();
+      renderCurrentPage();
+    }
+
+    const navItems = [
+      { id: 'dashboard', label: 'Dashboard', sub: 'My Today', icon: 'home' },
+      { id: 'schedule', label: 'My Schedule', sub: 'Jadwal & Kalender', icon: 'calendar' },
+      { id: 'goals', label: 'My Goals', sub: 'Target & Visi', icon: 'target' },
+      { id: 'journal', label: 'My Journal', sub: 'Ruang Mengenal Diri', icon: 'book-open' },
+      { id: 'habits', label: 'Habit Tracker', sub: 'Kebiasaan Baik', icon: 'sprout' },
+      { id: 'progress', label: 'My Progress', sub: 'Statistik & Review', icon: 'bar-chart-2' },
+      { id: 'memories', label: 'Memory Lane', sub: 'Scrapbook Kenangan', icon: 'camera' },
+      { id: 'settings', label: 'Settings', sub: 'Pengaturan Personal', icon: 'settings' }
+    ];
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      desktopNav.innerHTML = navItems.map(item => {
+        const active = currentRoute === item.id;
+        return `
+          <button onclick="navigate('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-left transition-all ${
+            active
+              ? 'bg-white dark:bg-darkbg shadow-card font-semibold accent-text border border-sand/70 dark:border-darkborder'
+              : 'text-stone-600 dark:text-stone-400 hover:bg-white/60 dark:hover:bg-darkbg/50'
+          }">
+            <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0 ${active ? 'accent-text' : ''}"></i>
+            <div class="min-w-0">
+              <p class="text-sm leading-tight truncate">${item.label}</p>
+              <p class="text-[10px] text-stone-400 dark:text-stone-500 truncate">${item.sub}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        if (target === currentRoute) {
+          btn.classList.add('accent-text', 'bg-beige/70', 'dark:bg-darkbg');
+          btn.classList.remove('text-stone-500');
+        } else {
+          btn.classList.remove('accent-text', 'bg-beige/70', 'dark:bg-darkbg');
+          btn.classList.add('text-stone-500');
+        }
+      });
+
+      lucide.createIcons();
+    }
+
+    function navigate(route) {
+      currentRoute = route;
+      renderNavigation();
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMore() {
+      const drawer = document.getElementById('mobile-more-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    // ==========================================
+    // MODAL SYSTEM
+    // ==========================================
+    function openModal(htmlContent) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = htmlContent;
+      backdrop.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    // ==========================================
+    // PAGE 1: DASHBOARD ("MY TODAY")
+    // ==========================================
+    function renderDashboard() {
+      const today = getTodayISO();
+      const greeting = getGreeting();
+      const todaySchedules = appData.schedules
+        .filter(s => s.date === today)
+        .sort((a, b) => a.startTime.localeCompare(b.startTime));
+      const todayPriorities = appData.priorities.filter(p => p.date === today);
+      const todayHabits = appData.habits;
+
+      // Calculate combined daily progress (schedules + priorities)
+      const totalItems = todaySchedules.length + todayPriorities.length;
+      const doneItems = todaySchedules.filter(s => s.done).length + todayPriorities.filter(p => p.done).length;
+      const progressPct = totalItems === 0 ? 0 : Math.round((doneItems / totalItems) * 100);
+
+      const unfinishedCount = todaySchedules.filter(s => !s.done).length + todayPriorities.filter(p => !p.done).length;
+
+      return `
+        <div class="animate-fade-slide space-y-6">
+          <!-- Top Greeting & Date Header -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 bg-white/80 dark:bg-darkcard rounded-3xl p-6 md:p-8 border border-sand/80 dark:border-darkborder shadow-card">
+            <div class="space-y-1.5">
+              <p class="text-xs font-semibold tracking-widest uppercase accent-text">${formatDisplayDate(today)}</p>
+              <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-charcoal dark:text-cream">
+                ${greeting.text}
+              </h2>
+              <p class="text-sm text-stone-600 dark:text-stone-300">${greeting.sub}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="navigate('journal'); setJournalMode('morning')" class="px-4 py-2.5 rounded-2xl bg-beige/90 dark:bg-darkbg hover:bg-sand/70 text-xs sm:text-sm font-medium flex items-center gap-2 transition">
+                <span>🌤️</span> Morning Journal
+              </button>
+              <button onclick="navigate('journal'); setJournalMode('night')" class="px-4 py-2.5 rounded-2xl accent-bg text-white hover:opacity-95 text-xs sm:text-sm font-medium flex items-center gap-2 shadow-sm transition">
+                <span>🌙</span> Night Reflection
+              </button>
+            </div>
+          </div>
+
+          <!-- Daily Quote & Today's Main Focus -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Main Focus -->
+            <div class="lg:col-span-2 bg-beige/60 dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider accent-text flex items-center gap-1.5">
+                    <span>🌷</span> MY MAIN FOCUS TODAY
+                  </span>
+                  <button onclick="editMainFocusModal()" class="text-xs text-stone-500 hover:text-charcoal dark:hover:text-cream flex items-center gap-1 px-2.5 py-1 rounded-xl hover:bg-white/60 dark:hover:bg-darkbg transition">
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
+                  </button>
+                </div>
+                <p class="font-serif text-lg sm:text-xl font-medium text-charcoal dark:text-cream leading-relaxed">
+                  "${appData.settings.todayFocus}"
+                </p>
+              </div>
+              <p class="text-xs text-stone-500 dark:text-stone-400 mt-4 flex items-center gap-1.5">
+                <span>✨</span> Small steps are still progress.
+              </p>
+            </div>
+
+            <!-- Daily Progress Ring Card -->
+            <div class="bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-stone-400">Daily Progress</p>
+                  <h3 class="font-serif text-3xl font-bold mt-1 accent-text">${progressPct}%</h3>
+                </div>
+                <div class="w-14 h-14 rounded-2xl accent-bg-soft flex items-center justify-center text-2xl">
+                  🌻
+                </div>
+              </div>
+              <div class="my-3">
+                <div class="w-full h-2.5 bg-beige dark:bg-darkbg rounded-full overflow-hidden">
+                  <div class="h-full accent-bg rounded-full transition-all duration-500" style="width: ${progressPct}%"></div>
+                </div>
+                <p class="text-xs text-stone-500 dark:text-stone-400 mt-2">
+                  ${doneItems} of ${totalItems} gentle steps completed
+                </p>
+              </div>
+              <p class="font-quote italic text-sm text-stone-600 dark:text-stone-300">
+                "Keep going at your own pace ♡"
+              </p>
+            </div>
+          </div>
+
+          <!-- Priorities & Schedule Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Today's Priorities (5 cols) -->
+            <div class="lg:col-span-5 bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <h3 class="font-serif text-lg font-bold">Today's Priorities</h3>
+                    <p class="text-xs text-stone-500">Hal utama yang ingin kamu selesaikan</p>
+                  </div>
+                  <span class="text-lg">☁️</span>
+                </div>
+
+                <!-- Add Priority Quick Input -->
+                <form onsubmit="addPriority(event)" class="flex gap-2 mb-4">
+                  <input type="text" id="new-priority-input" placeholder="Tambah prioritas kecil..." class="flex-1 bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-sage" required />
+                  <button type="submit" class="px-3.5 py-2 rounded-xl accent-bg text-white text-sm font-medium hover:opacity-90 transition">
+                    +
+                  </button>
+                </form>
+
+                <!-- Priorities List -->
+                <div class="space-y-2.5">
+                  ${todayPriorities.length === 0 ? `
+                    <p class="text-sm text-stone-400 italic py-4 text-center">Belum ada prioritas hari ini. Tambahkan 1–3 hal sederhana 🌿</p>
+                  ` : todayPriorities.map(p => `
+                    <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-cream/70 dark:bg-darkbg/70 border border-sand/50 dark:border-darkborder group">
+                      <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                        <input type="checkbox" class="custom-check" ${p.done ? 'checked' : ''} onchange="togglePriority('${p.id}')" />
+                        <span class="text-sm truncate ${p.done ? 'line-through text-stone-400' : ''}">${p.text}</span>
+                      </label>
+                      <button onclick="deletePriority('${p.id}')" class="opacity-60 hover:opacity-100 text-stone-400 hover:text-rose-500 p-1">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Gentle Quote Footer -->
+              <div class="mt-6 pt-4 border-t border-sand/60 dark:border-darkborder">
+                <p class="font-quote italic text-base text-stone-600 dark:text-stone-300 leading-snug">
+                  “${getDailyQuote()}”
+                </p>
+              </div>
+            </div>
+
+            <!-- Today's Schedule (7 cols) -->
+            <div class="lg:col-span-7 bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h3 class="font-serif text-lg font-bold">Today's Schedule</h3>
+                    <p class="text-xs text-stone-500">Alur kegiatan hari ini — fleksibel & tanpa tekanan</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="openScheduleModal()" class="px-3 py-1.5 rounded-xl accent-bg-soft accent-text text-xs font-semibold hover:opacity-90 transition">
+                      + Kegiatan
+                    </button>
+                    <button onclick="navigate('schedule')" class="px-3 py-1.5 rounded-xl bg-beige dark:bg-darkbg text-xs font-medium hover:bg-sand/60 transition">
+                      Lihat Semua
+                    </button>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+                  ${todaySchedules.length === 0 ? `
+                    <div class="text-center py-8 bg-cream/60 dark:bg-darkbg/50 rounded-2xl">
+                      <p class="text-sm text-stone-500">Jadwal hari ini masih kosong dan lega 🍃</p>
+                    </div>
+                  ` : todaySchedules.map(item => `
+                    <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cream/70 dark:bg-darkbg/70 border border-sand/50 dark:border-darkborder hover:border-sage/60 transition">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <input type="checkbox" class="custom-check" ${item.done ? 'checked' : ''} onchange="toggleScheduleDone('${item.id}')" />
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-semibold accent-text">${formatTime(item.startTime)} – ${formatTime(item.endTime)}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${categoryBadges[item.category] || categoryBadges['Others']}">${item.category}</span>
+                          </div>
+                          <p class="text-sm font-medium mt-0.5 truncate ${item.done ? 'line-through text-stone-400' : ''}">${item.title}</p>
+                        </div>
+                      </div>
+                      <button onclick="rescheduleToTomorrow('${item.id}')" title="Geser ke besok (It's okay to start again)" class="shrink-0 text-xs px-2.5 py-1.5 rounded-xl bg-white dark:bg-darkcard border border-sand dark:border-darkborder text-stone-500 hover:text-charcoal dark:hover:text-cream transition">
+                        Geser ➔
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- "It's okay to start again" Gentle Reschedule Banner -->
+              <div class="mt-5 p-3.5 rounded-2xl bg-dusty-light/50 dark:bg-dusty/10 border border-dusty/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-lg">🌷</span>
+                  <p class="text-xs text-stone-700 dark:text-stone-300">
+                    <span class="font-semibold">It's okay to start again.</span> Ada ${unfinishedCount} hal yang belum selesai? Pindahkan ke besok tanpa rasa bersalah.
+                  </p>
+                </div>
+                <button onclick="gentleRescheduleAll()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-white dark:bg-darkcard text-xs font-semibold text-dusty-dark dark:text-dusty-light border border-dusty/40 hover:shadow-xs transition">
+                  Reschedule ke Besok
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Quick Habit Tracker & Today's Short Note -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Quick Habit Check-in -->
+            <div class="lg:col-span-7 bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-serif text-lg font-bold">Gentle Habits Today 🌱</h3>
+                  <p class="text-xs text-stone-500">Kebiasaan kecil yang merawat dirimu</p>
+                </div>
+                <button onclick="navigate('habits')" class="text-xs accent-text font-semibold hover:underline">Kalender Habit →</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${todayHabits.map(h => {
+                  const isDone = h.completedDates.includes(today);
+                  return `
+                    <button onclick="toggleHabitToday('${h.id}')" class="flex items-center justify-between p-3 rounded-2xl border text-left transition ${
+                      isDone
+                        ? 'accent-bg-soft border-sage/50 dark:border-sage/30'
+                        : 'bg-cream/60 dark:bg-darkbg/60 border-sand/60 dark:border-darkborder hover:border-sage/50'
+                    }">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-lg">${h.icon}</span>
+                        <span class="text-sm font-medium truncate ${isDone ? 'accent-text font-semibold' : ''}">${h.name}</span>
+                      </div>
+                      <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs ${isDone ? 'accent-bg text-white' : 'border border-stone-300 dark:border-stone-600'}">
+                        ${isDone ? '✓' : ''}
+                      </span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Catatan Singkat Hari Ini -->
+            <div class="lg:col-span-5 bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card flex flex-col">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-serif text-lg font-bold">Catatan Singkat Hari Ini 📝</h3>
+                <span class="text-[11px] text-stone-400">Auto-saved</span>
+              </div>
+              <p class="text-xs text-stone-500 mb-3">Tulis pengingat kecil, perasaan singkat, atau hal lucu hari ini...</p>
+              <textarea onchange="updateQuickNote(this.value)" rows="4" class="w-full flex-1 bg-cream/80 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3.5 text-sm leading-relaxed focus:outline-none focus:border-sage resize-none" placeholder="Tulis catatan kecilmu di sini...">${appData.settings.quickNote || ''}</textarea>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Dashboard Actions
+    function addPriority(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-priority-input');
+      const text = input.value.trim();
+      if (!text) return;
+      appData.priorities.push({
+        id: 'p-' + Date.now(),
+        text,
+        done: false,
+        date: getTodayISO()
+      });
+      saveData(false);
+      renderCurrentPage();
+    }
+
+    function togglePriority(id) {
+      const item = appData.priorities.find(p => p.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveData(true);
+        renderCurrentPage();
+      }
+    }
+
+    function deletePriority(id) {
+      appData.priorities = appData.priorities.filter(p => p.id !== id);
+      saveData(true);
+      renderCurrentPage();
+    }
+
+    function editMainFocusModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold">Today's Main Focus 🌷</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-xl bg-beige dark:bg-darkbg"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <p class="text-xs text-stone-500">Apa satu hal paling bermakna yang ingin kamu jaga hari ini?</p>
+          <textarea id="focus-edit-text" rows="3" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3.5 text-sm focus:outline-none focus:border-sage">${appData.settings.todayFocus}</textarea>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-beige dark:bg-darkbg text-sm">Batal</button>
+            <button onclick="saveMainFocus()" class="px-4 py-2 rounded-xl accent-bg text-white text-sm font-medium">Simpan Fokus</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveMainFocus() {
+      const val = document.getElementById('focus-edit-text').value.trim();
+      if (val) {
+        appData.settings.todayFocus = val;
+        saveData(false);
+        closeModal();
+        renderCurrentPage();
+      }
+    }
+
+    function updateQuickNote(val) {
+      appData.settings.quickNote = val;
+      saveData(true);
+    }
+
+    function rescheduleToTomorrow(id) {
+      const item = appData.schedules.find(s => s.id === id);
+      if (item) {
+        const d = new Date(item.date + 'T00:00:00');
+        d.setDate(d.getDate() + 1);
+        item.date = d.toISOString().split('T')[0];
+        saveData(true);
+        showToast(`"${item.title}" dipindahkan ke besok dengan tenang 🌿`);
+        renderCurrentPage();
+      }
+    }
+
+    function gentleRescheduleAll() {
+      const today = getTodayISO();
+      const tomorrow = getOffsetDateISO(1);
+      let moved = 0;
+
+      appData.schedules.forEach(s => {
+        if (s.date === today && !s.done) {
+          s.date = tomorrow;
+          moved++;
+        }
+      });
+
+      appData.priorities.forEach(p => {
+        if (p.date === today && !p.done) {
+          p.date = tomorrow;
+          moved++;
+        }
+      });
+
+      if (moved === 0) {
+        showToast('Semua hal hari ini sudah selesai! Kamu hebat 🌻');
+      } else {
+        saveData(true);
+        showToast(`${moved} kegiatan dipindahkan ke besok. It's okay to start again 🌷`);
+        renderCurrentPage();
+      }
+    }
+
+    // ==========================================
+    // PAGE 2: MY SCHEDULE (JADWAL HARIAN)
+    // ==========================================
+    function renderSchedule() {
+      const categories = ['All', 'School', 'Study', 'Personal', 'Health & Wellness', 'Family', 'Leisure', 'Others'];
+
+      let filteredSchedules = appData.schedules.filter(s => {
+        const catMatch = scheduleCategoryFilter === 'All' || s.category === scheduleCategoryFilter;
+        if (scheduleView === 'daily') {
+          return s.date === selectedScheduleDate && catMatch;
+        }
+        return catMatch;
+      });
+
+      // Generate 7 days starting from selectedScheduleDate's week (Monday)
+      const baseDate = new Date(selectedScheduleDate + 'T00:00:00');
+      const dayOfWeek = baseDate.getDay();
+      const diffToMon = (dayOfWeek === 0 ? -6 : 1 - dayOfWeek);
+      const monday = new Date(baseDate);
+      monday.setDate(baseDate.getDate() + diffToMon);
+
+      const weekDays = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        return d.toISOString().split('T')[0];
+      });
+
+      return `
+        <div class="animate-fade-slide space-y-6">
+          <!-- Header -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold">My Schedule 📅</h2>
+              <p class="text-sm text-stone-500 dark:text-stone-400">Susun waktumu dengan lembut — mudah digeser dan disesuaikan kapan saja.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="bg-beige dark:bg-darkcard p-1 rounded-2xl border border-sand dark:border-darkborder flex">
+                <button onclick="scheduleView='daily'; renderCurrentPage()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${scheduleView === 'daily' ? 'bg-white dark:bg-darkbg shadow-xs accent-text' : 'text-stone-500'}">Daily View</button>
+                <button onclick="scheduleView='weekly'; renderCurrentPage()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${scheduleView === 'weekly' ? 'bg-white dark:bg-darkbg shadow-xs accent-text' : 'text-stone-500'}">Weekly View</button>
+              </div>
+              <button onclick="openScheduleModal()" class="px-4 py-2.5 rounded-2xl accent-bg text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm hover:opacity-95 transition">
+                <i data-lucide="plus" class="w-4 h-4"></i> Tambah Jadwal
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Add Bar -->
+          <form onsubmit="quickAddSchedule(event)" class="bg-white dark:bg-darkcard p-4 rounded-3xl border border-sand/80 dark:border-darkborder shadow-card grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+            <div class="sm:col-span-5">
+              <input type="text" id="qa-title" placeholder="Quick Add: Contoh 'Belajar Matematika'..." required class="w-full bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-sage" />
+            </div>
+            <div class="sm:col-span-2">
+              <input type="time" id="qa-start" value="16:00" required class="w-full bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage" />
+            </div>
+            <div class="sm:col-span-2">
+              <input type="time" id="qa-end" value="17:00" required class="w-full bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage" />
+            </div>
+            <div class="sm:col-span-2">
+              <select id="qa-cat" class="w-full bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage">
+                <option value="Study">Study</option>
+                <option value="School">School</option>
+                <option value="Personal">Personal</option>
+                <option value="Health & Wellness">Health & Wellness</option>
+                <option value="Family">Family</option>
+                <option value="Leisure">Leisure</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+            <div class="sm:col-span-1">
+              <button type="submit" class="w-full py-2 rounded-xl accent-bg text-white font-semibold text-sm hover:opacity-90 transition">Add</button>
+            </div>
+          </form>
+
+          <!-- Date Selector & Category Filter -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button onclick="shiftScheduleDate(-1)" class="p-2 rounded-xl bg-white dark:bg-darkcard border border-sand dark:border-darkborder hover:bg-beige transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <input type="date" value="${selectedScheduleDate}" onchange="selectedScheduleDate=this.value; renderCurrentPage()" class="bg-white dark:bg-darkcard border border-sand dark:border-darkborder rounded-xl px-3.5 py-1.5 text-sm font-medium" />
+              <button onclick="shiftScheduleDate(1)" class="p-2 rounded-xl bg-white dark:bg-darkcard border border-sand dark:border-darkborder hover:bg-beige transition">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <button onclick="selectedScheduleDate=getTodayISO(); renderCurrentPage()" class="px-3 py-1.5 rounded-xl bg-beige dark:bg-darkcard text-xs font-medium">Hari Ini</button>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+              ${categories.map(cat => `
+                <button onclick="scheduleCategoryFilter='${cat}'; renderCurrentPage()" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
+                  scheduleCategoryFilter === cat
+                    ? 'accent-bg text-white'
+                    : 'bg-white dark:bg-darkcard border border-sand dark:border-darkborder text-stone-600 dark:text-stone-300 hover:bg-beige'
+                }">${cat}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${scheduleView === 'daily' ? `
+            <!-- DAILY TIMELINE VIEW -->
+            <div class="bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card">
+              <div class="flex items-center justify-between mb-5">
+                <h3 class="font-serif text-lg font-bold">${formatDisplayDate(selectedScheduleDate)}</h3>
+                <span class="text-xs text-stone-500">${filteredSchedules.length} kegiatan terjadwal</span>
+              </div>
+
+              ${filteredSchedules.length === 0 ? `
+                <div class="text-center py-12 bg-cream/60 dark:bg-darkbg/60 rounded-2xl border border-dashed border-sand dark:border-darkborder">
+                  <p class="text-2xl mb-2">🌿</p>
+                  <p class="font-serif text-base font-medium">Belum ada jadwal di tanggal ini</p>
+                  <p class="text-xs text-stone-500 mt-1">Gunakan kolom Quick Add di atas untuk menambahkan kegiatanmu.</p>
+                </div>
+              ` : `
+                <div class="space-y-3">
+                  ${filteredSchedules.sort((a, b) => a.startTime.localeCompare(b.startTime)).map(s => `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-cream/70 dark:bg-darkbg/70 border border-sand/70 dark:border-darkborder hover:border-sage transition">
+                      <div class="flex items-start gap-3.5">
+                        <input type="checkbox" class="custom-check mt-1" ${s.done ? 'checked' : ''} onchange="toggleScheduleDone('${s.id}')" />
+                        <div>
+                          <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold accent-text bg-white dark:bg-darkcard px-2.5 py-0.5 rounded-lg border border-sand/60 dark:border-darkborder">
+                              ${formatTime(s.startTime)} – ${formatTime(s.endTime)}
+                            </span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full font-medium ${categoryBadges[s.category] || categoryBadges['Others']}">${s.category}</span>
+                            ${s.recurring ? `<span class="text-[11px] text-stone-400 flex items-center gap-1"><i data-lucide="repeat" class="w-3 h-3"></i> Berulang</span>` : ''}
+                          </div>
+                          <h4 class="font-semibold text-base mt-1.5 ${s.done ? 'line-through text-stone-400' : ''}">${s.title}</h4>
+                          ${s.notes ? `<p class="text-xs text-stone-500 dark:text-stone-400 mt-1">${s.notes}</p>` : ''}
+                        </div>
+                      </div>
+
+                      <div class="flex items-center gap-1.5 self-end sm:self-center">
+                        <button onclick="openRescheduleDateModal('${s.id}')" title="Pindahkan ke tanggal lain" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-darkcard border border-sand dark:border-darkborder text-xs text-stone-600 dark:text-stone-300 hover:bg-beige transition">
+                          Reschedule
+                        </button>
+                        <button onclick="openScheduleModal('${s.id}')" class="p-2 rounded-xl bg-white dark:bg-darkcard border border-sand dark:border-darkborder text-stone-600 dark:text-stone-300 hover:text-sage-dark">
+                          <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="deleteSchedule('${s.id}')" class="p-2 rounded-xl bg-white dark:bg-darkcard border border-sand dark:border-darkborder text-stone-400 hover:text-rose-500">
+                          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          ` : `
+            <!-- WEEKLY 7-DAY OVERVIEW -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+              ${weekDays.map(dayIso => {
+                const dObj = new Date(dayIso + 'T00:00:00');
+                const dayName = dObj.toLocaleDateString('en-US', { weekday: 'short' });
+                const dayNum = dObj.getDate();
+                const isToday = dayIso === getTodayISO();
+                const dayItems = filteredSchedules
+                  .filter(s => s.date === dayIso)
+                  .sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+                return `
+                  <div class="bg-white dark:bg-darkcard rounded-3xl p-4 border ${isToday ? 'accent-border ring-1 ring-sage/40' : 'border-sand/80 dark:border-darkborder'} shadow-card flex flex-col min-h-[260px]">
+                    <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-sand/60 dark:border-darkborder">
+                      <div>
+                        <p class="text-[11px] uppercase font-bold text-stone-400">${dayName}</p>
+                        <p class="font-serif text-lg font-bold ${isToday ? 'accent-text' : ''}">${dayNum}</p>
+                      </div>
+                      <button onclick="selectedScheduleDate='${dayIso}'; openScheduleModal()" class="w-7 h-7 rounded-xl bg-cream dark:bg-darkbg flex items-center justify-center text-stone-500 hover:accent-text">+</button>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                      ${dayItems.length === 0 ? `<p class="text-[11px] text-stone-400 italic">Kosong</p>` : dayItems.map(item => `
+                        <div onclick="openScheduleModal('${item.id}')" class="p-2.5 rounded-xl bg-cream/80 dark:bg-darkbg/80 border border-sand/50 dark:border-darkborder cursor-pointer hover:border-sage transition">
+                          <p class="text-[10px] font-bold accent-text">${formatTime(item.startTime)}</p>
+                          <p class="text-xs font-medium leading-snug mt-0.5 ${item.done ? 'line-through text-stone-400' : ''}">${item.title}</p>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function shiftScheduleDate(days) {
+      const d = new Date(selectedScheduleDate + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      selectedScheduleDate = d.toISOString().split('T')[0];
+      renderCurrentPage();
+    }
+
+    function quickAddSchedule(e) {
+      e.preventDefault();
+      const title = document.getElementById('qa-title').value.trim();
+      const startTime = document.getElementById('qa-start').value;
+      const endTime = document.getElementById('qa-end').value;
+      const category = document.getElementById('qa-cat').value;
+      if (!title) return;
+
+      appData.schedules.push({
+        id: 's-' + Date.now(),
+        date: selectedScheduleDate,
+        startTime,
+        endTime,
+        title,
+        category,
+        notes: '',
+        recurring: false,
+        done: false
+      });
+      saveData(false);
+      renderCurrentPage();
+    }
+
+    function toggleScheduleDone(id) {
+      const item = appData.schedules.find(s => s.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveData(true);
+        renderCurrentPage();
+      }
+    }
+
+    function deleteSchedule(id) {
+      appData.schedules = appData.schedules.filter(s => s.id !== id);
+      saveData(true);
+      showToast('Jadwal dihapus 🍃');
+      renderCurrentPage();
+    }
+
+    function openRescheduleDateModal(id) {
+      const item = appData.schedules.find(s => s.id === id);
+      if (!item) return;
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold">Geser Jadwal dengan Tenang 🌿</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-xl bg-beige dark:bg-darkbg"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <p class="text-xs text-stone-500">Pilih tanggal baru untuk <strong>"${item.title}"</strong>:</p>
+          <input type="date" id="resched-new-date" value="${getOffsetDateISO(1)}" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl px-4 py-2.5 text-sm" />
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-beige dark:bg-darkbg text-sm">Batal</button>
+            <button onclick="confirmRescheduleDate('${item.id}')" class="px-4 py-2 rounded-xl accent-bg text-white text-sm font-medium">Pindahkan</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmRescheduleDate(id) {
+      const newDate = document.getElementById('resched-new-date').value;
+      const item = appData.schedules.find(s => s.id === id);
+      if (item && newDate) {
+        item.date = newDate;
+        saveData(true);
+        closeModal();
+        showToast(`Jadwal dipindahkan ke ${formatShortDate(newDate)} 🌷`);
+        renderCurrentPage();
+      }
+    }
+
+    function openScheduleModal(editId = null) {
+      const existing = editId ? appData.schedules.find(s => s.id === editId) : null;
+      const cats = ['School', 'Study', 'Personal', 'Health & Wellness', 'Family', 'Leisure', 'Others'];
+      openModal(`
+        <form onsubmit="saveScheduleForm(event, '${editId || ''}')" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold">${existing ? 'Edit Kegiatan' : 'Tambah Kegiatan Baru'} 📅</h3>
+            <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl bg-beige dark:bg-darkbg"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Nama Kegiatan</label>
+            <input type="text" id="sched-title" required value="${existing ? existing.title : ''}" placeholder="Contoh: Belajar Geografi" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Tanggal</label>
+              <input type="date" id="sched-date" required value="${existing ? existing.date : selectedScheduleDate}" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Mulai</label>
+              <input type="time" id="sched-start" required value="${existing ? existing.startTime : '16:00'}" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Selesai</label>
+              <input type="time" id="sched-end" required value="${existing ? existing.endTime : '17:00'}" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Kategori</label>
+            <select id="sched-cat" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2.5 text-sm">
+              ${cats.map(c => `<option value="${c}" ${existing && existing.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Catatan / Deskripsi</label>
+            <textarea id="sched-notes" rows="2" placeholder="Catatan ringan..." class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm">${existing ? existing.notes : ''}</textarea>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium cursor-pointer">
+            <input type="checkbox" id="sched-rec" class="custom-check" ${existing && existing.recurring ? 'checked' : ''} />
+            <span>Jadikan jadwal berulang (rutinitas)</span>
+          </label>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-beige dark:bg-darkbg text-sm">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-xl accent-bg text-white text-sm font-medium">Simpan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveScheduleForm(e, editId) {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById('sched-title').value.trim(),
+        date: document.getElementById('sched-date').value,
+        startTime: document.getElementById('sched-start').value,
+        endTime: document.getElementById('sched-end').value,
+        category: document.getElementById('sched-cat').value,
+        notes: document.getElementById('sched-notes').value.trim(),
+        recurring: document.getElementById('sched-rec').checked
+      };
+
+      if (editId) {
+        const idx = appData.schedules.findIndex(s => s.id === editId);
+        if (idx !== -1) appData.schedules[idx] = { ...appData.schedules[idx], ...payload };
+      } else {
+        appData.schedules.push({ id: 's-' + Date.now(), ...payload, done: false });
+      }
+      saveData(false);
+      closeModal();
+      renderCurrentPage();
+    }
+
+    // ==========================================
+    // PAGE 3: MY GOALS (FLEXIBLE GOAL SYSTEM)
+    // ==========================================
+    function renderGoals() {
+      const tabs = [
+        { id: 'all', label: 'All Goals ✨' },
+        { id: 'daily', label: 'Daily Goals' },
+        { id: 'weekly', label: 'Weekly Goals' },
+        { id: 'monthly', label: 'Monthly Goals' },
+        { id: 'yearly', label: 'Yearly Vision' },
+        { id: 'custom', label: 'Custom Period' }
+      ];
+
+      const filteredGoals = goalPeriodTab === 'all'
+        ? appData.goals
+        : appData.goals.filter(g => g.period === goalPeriodTab);
+
+      const getParentTitle = (parentId) => {
+        if (!parentId) return null;
+        const p = appData.goals.find(g => g.id === parentId);
+        return p ? p.title : null;
+      };
+
+      return `
+        <div class="animate-fade-slide space-y-6">
+          <!-- Header -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold">My Goals & Vision 🎯</h2>
+              <p class="text-sm text-stone-500 dark:text-stone-400">Hubungkan langkah kecil hari ini dengan impian besarmu sepanjang tahun.</p>
+            </div>
+            <button onclick="openGoalModal()" class="px-4 py-2.5 rounded-2xl accent-bg text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm hover:opacity-95 transition self-start">
+              <i data-lucide="plus" class="w-4 h-4"></i> Buat Target Baru
+            </button>
+          </div>
+
+          <!-- Goal Connection Illustration Banner -->
+          <div class="bg-beige/70 dark:bg-darkcard rounded-3xl p-5 border border-sand/80 dark:border-darkborder">
+            <p class="text-xs font-bold uppercase tracking-wider accent-text mb-3">🌱 Flexible Goal Hierarchy — Bagaimana Langkah Kecil Membangun Mimpi Besar</p>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="bg-white/90 dark:bg-darkbg p-3 rounded-2xl border border-sand/60 dark:border-darkborder">
+                <span class="font-bold text-olive dark:text-sage">YEARLY VISION</span>
+                <p class="mt-1 font-medium">Meningkatkan kemampuan akademik</p>
+              </div>
+              <div class="bg-white/90 dark:bg-darkbg p-3 rounded-2xl border border-sand/60 dark:border-darkborder">
+                <span class="font-bold accent-text">MONTHLY GOAL</span>
+                <p class="mt-1 font-medium">Memahami materi Geografi</p>
+              </div>
+              <div class="bg-white/90 dark:bg-darkbg p-3 rounded-2xl border border-sand/60 dark:border-darkborder">
+                <span class="font-bold text-dusty-dark dark:text-dusty">WEEKLY GOAL</span>
+                <p class="mt-1 font-medium">Mempelajari dua bab</p>
+              </div>
+              <div class="bg-white/90 dark:bg-darkbg p-3 rounded-2xl border border-sand/60 dark:border-darkborder">
+                <span class="font-bold text-amber-700 dark:text-amber-300">DAILY STEP</span>
+                <p class="mt-1 font-medium">Membaca satu subbab hari ini</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Period Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            ${tabs.map(t => `
+              <button onclick="goalPeriodTab='${t.id}'; renderCurrentPage()" class="px-4 py-2 rounded-2xl text-xs font-semibold whitespace-nowrap transition ${
+                goalPeriodTab === t.id
+                  ? 'accent-bg text-white shadow-xs'
+                  : 'bg-white dark:bg-darkcard border border-sand dark:border-darkborder text-stone-600 dark:text-stone-300 hover:bg-beige'
+              }">${t.label}</button>
+            `).join('')}
+          </div>
+
+          <!-- Goals Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${filteredGoals.map(g => {
+              const parentTitle = getParentTitle(g.parentId);
+              const periodBadge = g.period === 'custom' ? (g.customLabel || 'Custom') : g.period.toUpperCase();
+              return `
+                <div class="bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card flex flex-col justify-between space-y-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+                      <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-lg accent-bg-soft accent-text">${periodBadge}</span>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full font-medium ${categoryBadges[g.category] || categoryBadges['Others']}">${g.category}</span>
+                      </div>
+                      <div class="flex items-center gap-1">
+                        <button onclick="openGoalModal('${g.id}')" class="p-1.5 rounded-xl hover:bg-beige dark:hover:bg-darkbg text-stone-500">
+                          <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="deleteGoal('${g.id}')" class="p-1.5 rounded-xl hover:bg-beige dark:hover:bg-darkbg text-stone-400 hover:text-rose-500">
+                          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    ${parentTitle ? `
+                      <div class="mb-2 text-[11px] text-stone-500 dark:text-stone-400 bg-cream dark:bg-darkbg px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                        <span>🔗</span> <span class="truncate">Bagian dari: <strong>${parentTitle}</strong></span>
+                      </div>
+                    ` : ''}
+
+                    <h3 class="font-serif text-lg font-bold text-charcoal dark:text-cream">${g.title}</h3>
+                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 leading-relaxed">${g.description || ''}</p>
+
+                    <!-- Subtasks -->
+                    ${g.subtasks && g.subtasks.length > 0 ? `
+                      <div class="mt-3.5 space-y-1.5">
+                        <p class="text-[11px] font-semibold text-stone-400 uppercase">Langkah Kecil:</p>
+                        ${g.subtasks.map(st => `
+                          <label class="flex items-center gap-2 text-xs cursor-pointer p-1.5 rounded-lg hover:bg-cream/80 dark:hover:bg-darkbg/60">
+                            <input type="checkbox" class="custom-check !w-4 !h-4" ${st.done ? 'checked' : ''} onchange="toggleGoalSubtask('${g.id}', '${st.id}')" />
+                            <span class="${st.done ? 'line-through text-stone-400' : ''}">${st.text}</span>
+                          </label>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  <!-- Progress Bar & Interactive Slider -->
+                  <div class="pt-3 border-t border-sand/60 dark:border-darkborder space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="text-stone-500">Tenggat: ${formatShortDate(g.deadline)}</span>
+                      <span class="font-bold accent-text">${g.progress}%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="${g.progress}" oninput="updateGoalProgress('${g.id}', this.value)" class="w-full accent-[#6B8E7E] cursor-pointer h-1.5 bg-beige rounded-lg" />
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Weekly & Yearly Reflection Section -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+            <!-- Weekly Evaluation -->
+            <div class="bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold">Evaluasi Mingguan 🌿</h3>
+                <span class="text-[11px] text-stone-400">Auto-saved</span>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-500 mb-1">Pencapaian terbaik minggu ini</label>
+                <input type="text" value="${appData.reflections.weekly.bestAchievement}" onchange="updateWeeklyRef('bestAchievement', this.value)" class="w-full bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-500 mb-1">Hal yang belum tercapai & penyebabnya</label>
+                <input type="text" value="${appData.reflections.weekly.unachieved}" onchange="updateWeeklyRef('unachieved', this.value)" class="w-full bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-500 mb-1">Apa yang perlu diubah minggu depan?</label>
+                <input type="text" value="${appData.reflections.weekly.nextWeekChange}" onchange="updateWeeklyRef('nextWeekChange', this.value)" class="w-full bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-500 mb-1">Hal apa yang paling aku banggakan?</label>
+                <input type="text" value="${appData.reflections.weekly.proudestMoment}" onchange="updateWeeklyRef('proudestMoment', this.value)" class="w-full bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm" />
+              </div>
+            </div>
+
+            <!-- Yearly Vision & Bucket List -->
+            <div class="bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card space-y-4">
+              <div>
+                <h3 class="font-serif text-lg font-bold">My Vision & Bucket List 🌻</h3>
+                <p class="text-xs text-stone-500">Seperti apa dirimu yang ingin kamu bangun tahun ini?</p>
+              </div>
+              <textarea rows="3" onchange="appData.reflections.yearly.vision=this.value; saveData(true)" class="w-full bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3.5 text-sm leading-relaxed">${appData.reflections.yearly.vision}</textarea>
+
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider accent-text mb-2">My Bucket List Tahun Ini</p>
+                <form onsubmit="addBucketItem(event)" class="flex gap-2 mb-3">
+                  <input type="text" id="bucket-input" placeholder="Tambah impian atau pengalaman baru..." class="flex-1 bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2 text-xs" required />
+                  <button type="submit" class="px-3.5 py-2 rounded-xl accent-bg text-white text-xs font-semibold">+</button>
+                </form>
+                <div class="space-y-2">
+                  ${appData.reflections.yearly.bucketList.map(b => `
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-cream/70 dark:bg-darkbg/70 text-xs cursor-pointer">
+                      <div class="flex items-center gap-2.5">
+                        <input type="checkbox" class="custom-check !w-4 !h-4" ${b.done ? 'checked' : ''} onchange="toggleBucket('${b.id}')" />
+                        <span class="${b.done ? 'line-through text-stone-400' : ''}">${b.text}</span>
+                      </div>
+                      <button type="button" onclick="deleteBucket('${b.id}')" class="text-stone-400 hover:text-rose-500">×</button>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateGoalProgress(id, val) {
+      const g = appData.goals.find(item => item.id === id);
+      if (g) {
+        g.progress = Number(val);
+        saveData(true);
+        renderCurrentPage();
+      }
+    }
+
+    function toggleGoalSubtask(goalId, subId) {
+      const g = appData.goals.find(item => item.id === goalId);
+      if (!g) return;
+      const st = g.subtasks.find(s => s.id === subId);
+      if (st) {
+        st.done = !st.done;
+        const doneCount = g.subtasks.filter(s => s.done).length;
+        g.progress = Math.round((doneCount / g.subtasks.length) * 100);
+        saveData(true);
+        renderCurrentPage();
+      }
+    }
+
+    function deleteGoal(id) {
+      appData.goals = appData.goals.filter(g => g.id !== id);
+      saveData(true);
+      showToast('Target dihapus 🍃');
+      renderCurrentPage();
+    }
+
+    function updateWeeklyRef(field, val) {
+      appData.reflections.weekly[field] = val;
+      saveData(true);
+    }
+
+    function addBucketItem(e) {
+      e.preventDefault();
+      const inp = document.getElementById('bucket-input');
+      if (!inp.value.trim()) return;
+      appData.reflections.yearly.bucketList.push({
+        id: 'b-' + Date.now(),
+        text: inp.value.trim(),
+        done: false
+      });
+      saveData(false);
+      renderCurrentPage();
+    }
+
+    function toggleBucket(id) {
+      const item = appData.reflections.yearly.bucketList.find(b => b.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveData(true);
+        renderCurrentPage();
+      }
+    }
+
+    function deleteBucket(id) {
+      appData.reflections.yearly.bucketList = appData.reflections.yearly.bucketList.filter(b => b.id !== id);
+      saveData(true);
+      renderCurrentPage();
+    }
+
+    function openGoalModal(editId = null) {
+      const existing = editId ? appData.goals.find(g => g.id === editId) : null;
+      const parentOptions = appData.goals.filter(g => g.id !== editId);
+      const cats = ['Academic', 'Personal', 'Skills', 'Reading', 'Habits', 'Health & Wellness'];
+      openModal(`
+        <form onsubmit="saveGoalForm(event, '${editId || ''}')" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold">${existing ? 'Edit Target' : 'Target Baru'} 🎯</h3>
+            <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl bg-beige dark:bg-darkbg"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Judul Target</label>
+            <input type="text" id="goal-title" required value="${existing ? existing.title : ''}" placeholder="Contoh: Memahami 2 bab Geografi" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Periode</label>
+              <select id="goal-period" onchange="document.getElementById('custom-period-wrap').classList.toggle('hidden', this.value !== 'custom')" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2.5 text-sm">
+                <option value="daily" ${existing?.period === 'daily' ? 'selected' : ''}>Daily Goal</option>
+                <option value="weekly" ${existing?.period === 'weekly' ? 'selected' : ''}>Weekly Goal</option>
+                <option value="monthly" ${existing?.period === 'monthly' ? 'selected' : ''}>Monthly Goal</option>
+                <option value="yearly" ${existing?.period === 'yearly' ? 'selected' : ''}>Yearly Vision</option>
+                <option value="custom" ${existing?.period === 'custom' ? 'selected' : ''}>Custom Period</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Kategori</label>
+              <select id="goal-cat" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2.5 text-sm">
+                ${cats.map(c => `<option value="${c}" ${existing?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div id="custom-period-wrap" class="${existing?.period === 'custom' ? '' : 'hidden'}">
+            <label class="block text-xs font-semibold mb-1">Label Periode Custom</label>
+            <input type="text" id="goal-custom-label" value="${existing?.customLabel || '14 Days Challenge'}" placeholder="Contoh: Target 3 Hari / 2 Minggu" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Hubungkan ke Target Lebih Besar (Opsional)</label>
+            <select id="goal-parent" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2.5 text-sm">
+              <option value="">-- Tidak terhubung (Mandiri) --</option>
+              ${parentOptions.map(p => `<option value="${p.id}" ${existing?.parentId === p.id ? 'selected' : ''}>[${p.period.toUpperCase()}] ${p.title}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Tenggat Waktu</label>
+              <input type="date" id="goal-deadline" required value="${existing ? existing.deadline : getOffsetDateISO(7)}" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Langkah Kecil (pisahkan dengan koma)</label>
+              <input type="text" id="goal-subtasks" value="${existing ? existing.subtasks.map(s => s.text).join(', ') : ''}" placeholder="Baca bab 1, Buat ringkasan" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Deskripsi</label>
+            <textarea id="goal-desc" rows="2" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm">${existing ? existing.description : ''}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-beige dark:bg-darkbg text-sm">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-xl accent-bg text-white text-sm font-medium">Simpan Target</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveGoalForm(e, editId) {
+      e.preventDefault();
+      const subRaw = document.getElementById('goal-subtasks').value.trim();
+      const subtasks = subRaw
+        ? subRaw.split(',').map((s, idx) => ({ id: 'st-' + Date.now() + idx, text: s.trim(), done: false })).filter(s => s.text)
+        : [];
+
+      const payload = {
+        title: document.getElementById('goal-title').value.trim(),
+        period: document.getElementById('goal-period').value,
+        customLabel: document.getElementById('goal-custom-label').value.trim(),
+        category: document.getElementById('goal-cat').value,
+        parentId: document.getElementById('goal-parent').value || null,
+        deadline: document.getElementById('goal-deadline').value,
+        description: document.getElementById('goal-desc').value.trim(),
+        subtasks
+      };
+
+      if (editId) {
+        const idx = appData.goals.findIndex(g => g.id === editId);
+        if (idx !== -1) appData.goals[idx] = { ...appData.goals[idx], ...payload };
+      } else {
+        appData.goals.unshift({ id: 'g-' + Date.now(), ...payload, priority: 'Medium', progress: 0 });
+      }
+      saveData(false);
+      closeModal();
+      renderCurrentPage();
+    }
+
+    // ==========================================
+    // PAGE 4: MY JOURNAL (DIGITAL DIARY)
+    // ==========================================
+    function setJournalMode(mode) {
+      journalMode = mode;
+      renderCurrentPage();
+    }
+
+    function renderJournal() {
+      const moods = [
+        { emoji: '🌻', label: 'Bahagia & Cerah' },
+        { emoji: '🌿', label: 'Tenang & Damai' },
+        { emoji: '☁️', label: 'Reflektif' },
+        { emoji: '🌷', label: 'Bersyukur' },
+        { emoji: '🌧️', label: 'Lelah / Butuh Istirahat' }
+      ];
+
+      // Find existing entry for selected date + mode if any
+      const currentEntry = appData.journals.find(j => j.date === selectedJournalDate && j.type === journalMode) || {
+        id: null,
+        date: selectedJournalDate,
+        type: journalMode,
+        mood: '🌿',
+        moodLabel: 'Tenang & Damai',
+        title: '',
+        prompts: {},
+        freeText: '',
+        private: false
+      };
+
+      const filteredArchive = appData.journals
+        .filter(j => {
+          if (!journalSearch) return true;
+          const q = journalSearch.toLowerCase();
+          return (j.title && j.title.toLowerCase().includes(q)) ||
+                 (j.freeText && j.freeText.toLowerCase().includes(q)) ||
+                 JSON.stringify(j.prompts).toLowerCase().includes(q);
+        })
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      return `
+        <div class="animate-fade-slide space-y-6">
+          <!-- Header -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold">My Journal — Ruang Mengenal Diri 📖</h2>
+              <p class="text-sm text-stone-500 dark:text-stone-400">Tempat aman untuk jujur pada perasaanmu sendiri, tanpa penilaian.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-medium text-stone-500">Tanggal:</label>
+              <input type="date" value="${selectedJournalDate}" onchange="selectedJournalDate=this.value; renderCurrentPage()" class="bg-white dark:bg-darkcard border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Writing Area (8 cols) -->
+            <div class="lg:col-span-8 bg-white dark:bg-darkcard rounded-3xl p-6 md:p-8 border border-sand/80 dark:border-darkborder shadow-card space-y-5">
+              <!-- Mode Selector -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-sand/60 dark:border-darkborder">
+                <div class="flex gap-2 bg-cream dark:bg-darkbg p-1.5 rounded-2xl">
+                  <button onclick="setJournalMode('morning')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${journalMode === 'morning' ? 'bg-white dark:bg-darkcard shadow-xs accent-text' : 'text-stone-500'}">
+                    🌤️ Morning Pages
+                  </button>
+                  <button onclick="setJournalMode('night')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${journalMode === 'night' ? 'bg-white dark:bg-darkcard shadow-xs accent-text' : 'text-stone-500'}">
+                    🌙 Night Reflection
+                  </button>
+                  <button onclick="setJournalMode('free')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${journalMode === 'free' ? 'bg-white dark:bg-darkcard shadow-xs accent-text' : 'text-stone-500'}">
+                    ✍️ Free Journal
+                  </button>
+                </div>
+                <span class="text-xs text-stone-400">${formatShortDate(selectedJournalDate)}</span>
+              </div>
+
+              <!-- Mood Picker -->
+              <div>
+                <p class="text-xs font-semibold text-stone-500 mb-2">Bagaimana suasana hatimu?</p>
+                <div class="flex flex-wrap gap-2">
+                  ${moods.map(m => `
+                    <button type="button" onclick="selectJournalMood('${m.emoji}', '${m.label}')" class="px-3 py-1.5 rounded-2xl border text-xs flex items-center gap-1.5 transition ${
+                      currentEntry.mood === m.emoji
+                        ? 'accent-bg-soft accent-border font-semibold'
+                        : 'bg-cream/60 dark:bg-darkbg/60 border-sand dark:border-darkborder text-stone-600 dark:text-stone-300'
+                    }">
+                      <span class="text-base">${m.emoji}</span>
+                      <span>${m.label}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Entry Title -->
+              <div>
+                <input type="text" id="j-title" value="${currentEntry.title || ''}" placeholder="Beri judul kecil untuk halaman ini..." class="w-full font-serif text-xl font-bold bg-transparent border-b border-sand dark:border-darkborder pb-2 focus:outline-none focus:border-sage" />
+              </div>
+
+              <!-- Guided Prompts based on Mode -->
+              ${journalMode === 'morning' ? `
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-xs font-semibold accent-text mb-1">1. Bagaimana perasaanku hari ini?</label>
+                    <textarea id="jp-feeling" rows="2" class="w-full bg-cream/70 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm" placeholder="Tulis apa adanya...">${currentEntry.prompts.feeling || ''}</textarea>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold accent-text mb-1">2. Apa yang ingin aku capai hari ini?</label>
+                    <textarea id="jp-achieve" rows="2" class="w-full bg-cream/70 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm">${currentEntry.prompts.achieve || ''}</textarea>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold accent-text mb-1">3. Apa tiga hal yang menjadi prioritasku?</label>
+                    <textarea id="jp-priorities" rows="2" class="w-full bg-cream/70 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm">${currentEntry.prompts.priorities || ''}</textarea>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-semibold accent-text mb-1">4. Hal yang ingin aku pelajari?</label>
+                      <textarea id="jp-learn" rows="2" class="w-full bg-cream/70 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm">${currentEntry.prompts.learn || ''}</textarea>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold accent-text mb-1">5. Lebih baik dari kemarin?</label>
+                      <textarea id="jp-better" rows="2" class="w-full bg-cream/70 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm">${currentEntry.prompts.betterThanYesterday || ''}</textarea>
+                    </div>
+                  </div>
+                </div>
+              ` : journalMode === 'night' ? `
+                <div class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-semibold accent-text mb-1">1. Apa hal terbaik yang terjadi hari ini?</label>
+                      <textarea id="jp-best" rows="2" class="w-full bg-cream/70 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm">${currentEntry.prompts.bestThing || ''}</textarea>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold accent-text mb-1">2. Apa saja yang berhasil aku selesaikan?</label>
+                      <textarea id="jp-accomplished" rows="2" class="w-full bg-cream/70 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm">${currentEntry.prompts.accomplished || ''}</textarea>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-semibold accent-text mb-1">3. Apa hal baru yang aku pelajari?</label>
+                      <textarea id="jp-newLearned" rows="2" class="w-full bg-cream/70 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm">${currentEntry.prompts.newLearned || ''}</textarea>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold accent-text mb-1">4. Apa tantangan hari ini?</label>
+                      <textarea id="jp-challenge" rows="2" class="w-full bg-cream/70 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm">${currentEntry.prompts.challenge || ''}</textarea>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-semibold accent-text mb-1">5. Apa yang bisa aku perbaiki besok?</label>
+                      <textarea id="jp-improve" rows="2" class="w-full bg-cream/70 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm">${currentEntry.prompts.improveTomorrow || ''}</textarea>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold accent-text mb-1">6. Tiga hal yang aku syukuri hari ini 🌸</label>
+                      <textarea id="jp-gratitude" rows="2" class="w-full bg-cream/70 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm">${currentEntry.prompts.gratitude || ''}</textarea>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- Free Writing Canvas (Available in all modes, primary in Free Journal) -->
+              <div>
+                <label class="block text-xs font-semibold text-stone-500 mb-1.5">
+                  ${journalMode === 'free' ? '✍️ Halaman Bebas — Tulis cerita, pemikiran, atau apa pun yang ada di hatimu:' : '💭 Catatan Tambahan / Free Writing (Opsional):'}
+                </label>
+                <textarea id="j-freetext" rows="${journalMode === 'free' ? '9' : '3'}" class="w-full bg-cream/70 dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-4 text-sm leading-relaxed focus:outline-none focus:border-sage" placeholder="Biarkan kata-katamu mengalir dengan bebas...">${currentEntry.freeText || ''}</textarea>
+              </div>
+
+              <!-- Footer Actions -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <label class="flex items-center gap-2 text-xs text-stone-500 cursor-pointer">
+                  <input type="checkbox" id="j-private" class="custom-check !w-4 !h-4" ${currentEntry.private ? 'checked' : ''} />
+                  <span>🔒 Tandai sebagai Private Journal</span>
+                </label>
+                <button onclick="saveJournalEntry('${currentEntry.mood}', '${currentEntry.moodLabel}')" class="px-6 py-2.5 rounded-2xl accent-bg text-white text-sm font-semibold shadow-sm hover:opacity-95 transition">
+                  Simpan Halaman Jurnal 🌷
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Archive & Learning Log (4 cols) -->
+            <div class="lg:col-span-4 space-y-6">
+              <!-- Journal Archive -->
+              <div class="bg-white dark:bg-darkcard rounded-3xl p-5 border border-sand/80 dark:border-darkborder shadow-card space-y-3">
+                <h3 class="font-serif text-lg font-bold">Arsip Jurnal 📚</h3>
+                <input type="text" value="${journalSearch}" oninput="journalSearch=this.value; renderCurrentPage()" placeholder="Cari kenangan atau kata kunci..." class="w-full bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-xs" />
+
+                <div class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+                  ${filteredArchive.map(entry => `
+                    <div onclick="loadJournalEntry('${entry.date}', '${entry.type}')" class="p-3.5 rounded-2xl bg-cream/70 dark:bg-darkbg/70 border border-sand/60 dark:border-darkborder hover:border-sage cursor-pointer transition">
+                      <div class="flex items-center justify-between text-[11px] text-stone-400">
+                        <span>${formatShortDate(entry.date)} • ${entry.type.toUpperCase()}</span>
+                        <span>${entry.private ? '🔒' : ''} ${entry.mood}</span>
+                      </div>
+                      <p class="font-serif font-semibold text-sm mt-1 truncate">${entry.title || 'Catatan Harian'}</p>
+                      <p class="text-xs text-stone-500 line-clamp-2 mt-0.5">${entry.freeText || entry.prompts.bestThing || entry.prompts.feeling || ''}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Learning & Reading Log -->
+              <div class="bg-beige/60 dark:bg-darkcard rounded-3xl p-5 border border-sand/80 dark:border-darkborder space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-serif text-base font-bold">Learning & Reading Log 🔖</h3>
+                  <button onclick="openLearningModal()" class="text-xs font-semibold accent-text">+ Catat</button>
+                </div>
+                <div class="space-y-2">
+                  ${appData.learningLog.map(l => `
+                    <div class="bg-white/90 dark:bg-darkbg p-3 rounded-2xl border border-sand/60 dark:border-darkborder">
+                      <span class="text-[10px] font-bold uppercase accent-text">${l.type}</span>
+                      <p class="text-xs font-semibold mt-0.5">${l.title}</p>
+                      <p class="text-[11px] text-stone-500 mt-1 italic">“${l.takeaway}”</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let tempSelectedMood = null;
+    function selectJournalMood(emoji, label) {
+      tempSelectedMood = { emoji, label };
+      const existing = appData.journals.find(j => j.date === selectedJournalDate && j.type === journalMode);
+      if (existing) {
+        existing.mood = emoji;
+        existing.moodLabel = label;
+      }
+      renderCurrentPage();
+    }
+
+    function loadJournalEntry(date, type) {
+      selectedJournalDate = date;
+      journalMode = type;
+      renderCurrentPage();
+    }
+
+    function saveJournalEntry(fallbackMood, fallbackMoodLabel) {
+      const title = document.getElementById('j-title').value.trim();
+      const freeText = document.getElementById('j-freetext').value.trim();
+      const isPrivate = document.getElementById('j-private').checked;
+      const mood = tempSelectedMood ? tempSelectedMood.emoji : fallbackMood;
+      const moodLabel = tempSelectedMood ? tempSelectedMood.label : fallbackMoodLabel;
+
+      let prompts = {};
+      if (journalMode === 'morning') {
+        prompts = {
+          feeling: document.getElementById('jp-feeling')?.value.trim() || '',
+          achieve: document.getElementById('jp-achieve')?.value.trim() || '',
+          priorities: document.getElementById('jp-priorities')?.value.trim() || '',
+          learn: document.getElementById('jp-learn')?.value.trim() || '',
+          betterThanYesterday: document.getElementById('jp-better')?.value.trim() || ''
+        };
+      } else if (journalMode === 'night') {
+        prompts = {
+          bestThing: document.getElementById('jp-best')?.value.trim() || '',
+          accomplished: document.getElementById('jp-accomplished')?.value.trim() || '',
+          newLearned: document.getElementById('jp-newLearned')?.value.trim() || '',
+          challenge: document.getElementById('jp-challenge')?.value.trim() || '',
+          improveTomorrow: document.getElementById('jp-improve')?.value.trim() || '',
+          gratitude: document.getElementById('jp-gratitude')?.value.trim() || ''
+        };
+      }
+
+      const idx = appData.journals.findIndex(j => j.date === selectedJournalDate && j.type === journalMode);
+      const entryObj = {
+        id: idx !== -1 ? appData.journals[idx].id : 'j-' + Date.now(),
+        date: selectedJournalDate,
+        type: journalMode,
+        mood,
+        moodLabel,
+        title: title || `${journalMode === 'morning' ? 'Morning Pages' : journalMode === 'night' ? 'Night Reflection' : 'Free Journal'}`,
+        prompts,
+        freeText,
+        private: isPrivate
+      };
+
+      if (idx !== -1) {
+        appData.journals[idx] = entryObj;
+      } else {
+        appData.journals.unshift(entryObj);
+      }
+
+      tempSelectedMood = null;
+      saveData(false);
+      renderCurrentPage();
+    }
+
+    function openLearningModal() {
+      openModal(`
+        <form onsubmit="saveLearningItem(event)" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold">Catat Pembelajaran / Bacaan 🔖</h3>
+            <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl bg-beige dark:bg-darkbg"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Jenis</label>
+            <select id="learn-type" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2 text-sm">
+              <option value="Buku">Buku</option>
+              <option value="Materi Pelajaran">Materi Pelajaran</option>
+              <option value="Wawasan Baru">Wawasan Baru</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Judul Buku / Materi</label>
+            <input type="text" id="learn-title" required placeholder="Contoh: Filosofi Teras / Bab Litosfer" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Intisari / Hal yang Dipelajari</label>
+            <textarea id="learn-takeaway" rows="3" required placeholder="Tulis poin paling berkesan..." class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-beige dark:bg-darkbg text-sm">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-xl accent-bg text-white text-sm font-medium">Simpan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveLearningItem(e) {
+      e.preventDefault();
+      appData.learningLog.unshift({
+        id: 'l-' + Date.now(),
+        date: getTodayISO(),
+        type: document.getElementById('learn-type').value,
+        title: document.getElementById('learn-title').value.trim(),
+        takeaway: document.getElementById('learn-takeaway').value.trim()
+      });
+      saveData(false);
+      closeModal();
+      renderCurrentPage();
+    }
+
+    // ==========================================
+    // PAGE 5: HABIT TRACKER
+    // ==========================================
+    function renderHabits() {
+      const now = new Date();
+      const targetDate = new Date(now.getFullYear(), now.getMonth() + habitMonthOffset, 1);
+      const year = targetDate.getFullYear();
+      const month = targetDate.getMonth();
+      const monthLabel = targetDate.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      const dayNumbers = Array.from({ length: daysInMonth }, (_, i) => i + 1);
+
+      return `
+        <div class="animate-fade-slide space-y-6">
+          <!-- Header -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold">Habit Tracker 🌱</h2>
+              <p class="text-sm text-stone-500 dark:text-stone-400">Satu hari yang terlewat bukanlah kegagalan — setiap centang adalah bentuk kasih sayang pada dirimu.</p>
+            </div>
+            <button onclick="openHabitModal()" class="px-4 py-2.5 rounded-2xl accent-bg text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm self-start">
+              <i data-lucide="plus" class="w-4 h-4"></i> Tambah Kebiasaan
+            </button>
+          </div>
+
+          <!-- Month Switcher -->
+          <div class="bg-white dark:bg-darkcard rounded-3xl p-5 border border-sand/80 dark:border-darkborder shadow-card flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button onclick="habitMonthOffset--; renderCurrentPage()" class="p-2 rounded-xl bg-cream dark:bg-darkbg hover:bg-beige"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <span class="font-serif text-lg font-bold px-2">${monthLabel}</span>
+              <button onclick="habitMonthOffset++; renderCurrentPage()" class="p-2 rounded-xl bg-cream dark:bg-darkbg hover:bg-beige"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+            <p class="text-xs text-stone-500 italic">Klik tanggal mana pun di kalender untuk menandai atau mengubah riwayat ✨</p>
+          </div>
+
+          <!-- Habit Calendar Table -->
+          <div class="bg-white dark:bg-darkcard rounded-3xl border border-sand/80 dark:border-darkborder shadow-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-sand/70 dark:border-darkborder bg-cream/60 dark:bg-darkbg/60">
+                    <th class="p-4 text-xs font-bold uppercase tracking-wider min-w-[200px] sticky left-0 bg-cream dark:bg-darkbg z-10">Kebiasaan</th>
+                    ${dayNumbers.map(d => {
+                      const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                      const isToday = iso === getTodayISO();
+                      return `<th class="p-1.5 text-center text-[11px] font-semibold min-w-[30px] ${isToday ? 'accent-text underline' : 'text-stone-400'}">${d}</th>`;
+                    }).join('')}
+                    <th class="p-4 text-xs font-bold text-right min-w-[90px]">Total</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-sand/50 dark:divide-darkborder">
+                  ${appData.habits.map(h => {
+                    const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
+                    const completedThisMonth = h.completedDates.filter(dt => dt.startsWith(monthPrefix)).length;
+                    return `
+                      <tr class="hover:bg-cream/40 dark:hover:bg-darkbg/40 transition">
+                        <td class="p-3.5 sticky left-0 bg-white dark:bg-darkcard z-10 border-r border-sand/40 dark:border-darkborder">
+                          <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                              <span class="text-base">${h.icon}</span>
+                              <span class="text-sm font-medium truncate">${h.name}</span>
+                            </div>
+                            <button onclick="deleteHabit('${h.id}')" title="Hapus habit" class="text-stone-300 hover:text-rose-500 text-xs px-1">×</button>
+                          </div>
+                        </td>
+                        ${dayNumbers.map(d => {
+                          const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                          const checked = h.completedDates.includes(iso);
+                          return `
+                            <td class="p-1 text-center">
+                              <button onclick="toggleHabitDate('${h.id}', '${iso}')" class="w-6 h-6 rounded-lg mx-auto flex items-center justify-center text-[11px] transition ${
+                                checked
+                                  ? 'accent-bg text-white shadow-2xs'
+                                  : 'bg-cream dark:bg-darkbg hover:bg-sand/60 text-transparent'
+                              }">✓</button>
+                            </td>
+                          `;
+                        }).join('')}
+                        <td class="p-3.5 text-right">
+                          <span class="text-xs font-bold accent-text bg-cream dark:bg-darkbg px-2.5 py-1 rounded-full">${completedThisMonth} hari</span>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleHabitToday(id) {
+      toggleHabitDate(id, getTodayISO());
+    }
+
+    function toggleHabitDate(id, isoDate) {
+      const h = appData.habits.find(item => item.id === id);
+      if (!h) return;
+      if (h.completedDates.includes(isoDate)) {
+        h.completedDates = h.completedDates.filter(d => d !== isoDate);
+      } else {
+        h.completedDates.push(isoDate);
+      }
+      saveData(true);
+      renderCurrentPage();
+    }
+
+    function deleteHabit(id) {
+      appData.habits = appData.habits.filter(h => h.id !== id);
+      saveData(true);
+      showToast('Habit dihapus 🍃');
+      renderCurrentPage();
+    }
+
+    function openHabitModal() {
+      openModal(`
+        <form onsubmit="saveHabitForm(event)" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold">Kebiasaan Baru 🌱</h3>
+            <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl bg-beige dark:bg-darkbg"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Nama Kebiasaan</label>
+            <input type="text" id="habit-name" required placeholder="Contoh: Minum 8 gelas air / Membaca" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Pilih Ikon Emoji</label>
+            <input type="text" id="habit-icon" value="🌷" maxlength="4" class="w-24 bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-center text-lg" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-beige dark:bg-darkbg text-sm">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-xl accent-bg text-white text-sm font-medium">Tambah</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveHabitForm(e) {
+      e.preventDefault();
+      appData.habits.push({
+        id: 'h-' + Date.now(),
+        name: document.getElementById('habit-name').value.trim(),
+        icon: document.getElementById('habit-icon').value.trim() || '🌷',
+        category: 'Personal',
+        completedDates: []
+      });
+      saveData(false);
+      closeModal();
+      renderCurrentPage();
+    }
+
+    // ==========================================
+    // PAGE 6: MY PROGRESS (STATISTICS & REVIEW)
+    // ==========================================
+    function renderProgress() {
+      const completedTasks = appData.schedules.filter(s => s.done).length + appData.priorities.filter(p => p.done).length;
+      const avgGoalProgress = appData.goals.length
+        ? Math.round(appData.goals.reduce((acc, g) => acc + g.progress, 0) / appData.goals.length)
+        : 0;
+      const totalHabitCheckins = appData.habits.reduce((acc, h) => acc + h.completedDates.length, 0);
+      const totalJournals = appData.journals.length;
+
+      // Last 7 days activity bar data
+      const last7Days = Array.from({ length: 7 }, (_, i) => {
+        const iso = getOffsetDateISO(i - 6);
+        const dObj = new Date(iso + 'T00:00:00');
+        const label = dObj.toLocaleDateString('en-US', { weekday: 'short' });
+        const schedDone = appData.schedules.filter(s => s.date === iso && s.done).length;
+        const habitDone = appData.habits.filter(h => h.completedDates.includes(iso)).length;
+        const score = Math.min(100, (schedDone * 20) + (habitDone * 15));
+        return { label, score, count: schedDone + habitDone };
+      });
+
+      return `
+        <div class="animate-fade-slide space-y-6">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold">My Progress 📈</h2>
+            <p class="text-sm text-stone-500 dark:text-stone-400">Lihat perjalananmu tumbuh dari waktu ke waktu — rayakan setiap usaha kecil.</p>
+          </div>
+
+          <!-- Top Metric Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-darkcard p-5 rounded-3xl border border-sand/80 dark:border-darkborder shadow-card">
+              <span class="text-xl">🎯</span>
+              <p class="text-xs text-stone-500 mt-2">Rata-rata Progres Target</p>
+              <p class="font-serif text-2xl sm:text-3xl font-bold accent-text mt-1">${avgGoalProgress}%</p>
+            </div>
+            <div class="bg-white dark:bg-darkcard p-5 rounded-3xl border border-sand/80 dark:border-darkborder shadow-card">
+              <span class="text-xl">✅</span>
+              <p class="text-xs text-stone-500 mt-2">Aktivitas Selesai</p>
+              <p class="font-serif text-2xl sm:text-3xl font-bold mt-1">${completedTasks}</p>
+            </div>
+            <div class="bg-white dark:bg-darkcard p-5 rounded-3xl border border-sand/80 dark:border-darkborder shadow-card">
+              <span class="text-xl">🌱</span>
+              <p class="text-xs text-stone-500 mt-2">Total Centang Habit</p>
+              <p class="font-serif text-2xl sm:text-3xl font-bold mt-1">${totalHabitCheckins}</p>
+            </div>
+            <div class="bg-white dark:bg-darkcard p-5 rounded-3xl border border-sand/80 dark:border-darkborder shadow-card">
+              <span class="text-xl">📖</span>
+              <p class="text-xs text-stone-500 mt-2">Halaman Jurnal Ditulis</p>
+              <p class="font-serif text-2xl sm:text-3xl font-bold mt-1">${totalJournals}</p>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Weekly Momentum Bar Chart -->
+            <div class="lg:col-span-7 bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card">
+              <h3 class="font-serif text-lg font-bold mb-1">Ritme Langkah 7 Hari Terakhir 🌿</h3>
+              <p class="text-xs text-stone-500 mb-6">Gabungan penyelesaian jadwal dan kebiasaan harian</p>
+              <div class="grid grid-cols-7 gap-3 items-end h-44 pt-4 px-2">
+                ${last7Days.map(d => `
+                  <div class="flex flex-col items-center gap-2 h-full justify-end">
+                    <span class="text-[11px] font-semibold text-stone-400">${d.count}</span>
+                    <div class="w-full max-w-[36px] bg-cream dark:bg-darkbg rounded-2xl h-32 flex items-end overflow-hidden p-1">
+                      <div class="w-full accent-bg rounded-xl transition-all duration-500" style="height: ${Math.max(12, d.score)}%"></div>
+                    </div>
+                    <span class="text-xs font-medium text-stone-600 dark:text-stone-300">${d.label}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Goal Breakdown by Period -->
+            <div class="lg:col-span-5 bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card space-y-4">
+              <h3 class="font-serif text-lg font-bold">Progres Berdasarkan Target 🌻</h3>
+              <div class="space-y-3.5">
+                ${appData.goals.slice(0, 5).map(g => `
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="font-medium truncate pr-2">${g.title}</span>
+                      <span class="font-bold accent-text shrink-0">${g.progress}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-cream dark:bg-darkbg rounded-full overflow-hidden">
+                      <div class="h-full accent-bg rounded-full" style="width: ${g.progress}%"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Yearly Review Reflection Card -->
+          <div class="bg-beige/60 dark:bg-darkcard rounded-3xl p-6 md:p-8 border border-sand/80 dark:border-darkborder space-y-4">
+            <h3 class="font-serif text-xl font-bold">Yearly Review & Self-Appreciation 🌷</h3>
+            <p class="text-xs text-stone-500">Bukan sekadar angka, lihat perubahan indah dalam dirimu:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Apa pencapaian terbesarku sejauh ini?</label>
+                <textarea rows="2" onchange="appData.reflections.yearly.biggestAchievement=this.value; saveData(true)" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm" placeholder="Tulis pencapaian yang membuatmu tersenyum...">${appData.reflections.yearly.biggestAchievement || ''}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Apa perubahan yang paling terasa pada diriku?</label>
+                <textarea rows="2" onchange="appData.reflections.yearly.noticeableChange=this.value; saveData(true)" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm" placeholder="Contoh: Lebih sabar saat menghadapi jadwal padat...">${appData.reflections.yearly.noticeableChange || ''}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Apa pelajaran paling berharga?</label>
+                <textarea rows="2" onchange="appData.reflections.yearly.valuableLesson=this.value; saveData(true)" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm">${appData.reflections.yearly.valuableLesson || ''}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Apa yang ingin aku bawa ke tahun berikutnya?</label>
+                <textarea rows="2" onchange="appData.reflections.yearly.carryForward=this.value; saveData(true)" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-2xl p-3 text-sm">${appData.reflections.yearly.carryForward || ''}</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // PAGE 7: MEMORY LANE (SCRAPBOOK)
+    // ==========================================
+    function renderMemories() {
+      return `
+        <div class="animate-fade-slide space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold">Memory Lane 📸</h2>
+              <p class="text-sm text-stone-500 dark:text-stone-400">Scrapbook digital untuk menyimpan momen kecil yang membuatmu bahagia.</p>
+            </div>
+            <button onclick="openMemoryModal()" class="px-4 py-2.5 rounded-2xl accent-bg text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm self-start">
+              <i data-lucide="plus" class="w-4 h-4"></i> Simpan Kenangan
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${appData.memories.map(m => `
+              <article class="bg-white dark:bg-darkcard rounded-3xl overflow-hidden border border-sand/80 dark:border-darkborder shadow-card flex flex-col justify-between group">
+                <div>
+                  <div class="relative h-52 bg-beige dark:bg-darkbg overflow-hidden">
+                    <img src="${m.image}" alt="${m.title}" onerror="this.src='https://placehold.co/600x400/F2ECE1/6B8E7E?text=My+Sweet+Memory'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    <span class="absolute top-3 left-3 bg-white/90 dark:bg-darkcard/90 backdrop-blur-xs text-[11px] font-semibold px-3 py-1 rounded-full">
+                      ${m.category}
+                    </span>
+                    <button onclick="deleteMemory('${m.id}')" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/85 dark:bg-darkcard/85 text-stone-500 hover:text-rose-500 flex items-center justify-center text-xs">
+                      ✕
+                    </button>
+                  </div>
+                  <div class="p-5">
+                    <p class="text-[11px] text-stone-400 font-medium">${formatShortDate(m.date)}</p>
+                    <h3 class="font-serif text-lg font-bold mt-1">${m.title}</h3>
+                    <p class="text-xs text-stone-600 dark:text-stone-300 mt-2 leading-relaxed">${m.caption}</p>
+                  </div>
+                </div>
+                <div class="px-5 pb-4">
+                  <span class="font-quote italic text-sm accent-text">Saved in My Journey 🌷</span>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function deleteMemory(id) {
+      appData.memories = appData.memories.filter(m => m.id !== id);
+      saveData(true);
+      showToast('Kenangan dihapus dari papan scrapbook 🍃');
+      renderCurrentPage();
+    }
+
+    function openMemoryModal() {
+      openModal(`
+        <form onsubmit="saveMemoryForm(event)" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold">Abadikan Momen Baru 📸</h3>
+            <button type="button" onclick="closeModal()" class="p-1.5 rounded-xl bg-beige dark:bg-darkbg"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Judul Kenangan</label>
+            <input type="text" id="mem-title" required placeholder="Contoh: Sore tenang setelah hujan" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Tanggal</label>
+              <input type="date" id="mem-date" required value="${getTodayISO()}" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Kategori</label>
+              <select id="mem-cat" class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3 py-2 text-sm">
+                <option value="Little Joys">Little Joys</option>
+                <option value="Achievement">Achievement</option>
+                <option value="School Memories">School Memories</option>
+                <option value="New Experience">New Experience</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Unggah Foto (atau biarkan default estetik)</label>
+            <input type="file" id="mem-file" accept="image/*" class="w-full text-xs bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl p-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Cerita Singkat</label>
+            <textarea id="mem-caption" rows="3" required placeholder="Ceritakan apa yang membuat momen ini berkesan..." class="w-full bg-white dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2 text-sm"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-beige dark:bg-darkbg text-sm">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-xl accent-bg text-white text-sm font-medium">Simpan Kenangan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveMemoryForm(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById('mem-file');
+      const finishSave = (imgSrc) => {
+        appData.memories.unshift({
+          id: 'm-' + Date.now(),
+          title: document.getElementById('mem-title').value.trim(),
+          date: document.getElementById('mem-date').value,
+          category: document.getElementById('mem-cat').value,
+          caption: document.getElementById('mem-caption').value.trim(),
+          image: imgSrc
+        });
+        saveData(false);
+        closeModal();
+        renderCurrentPage();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => finishSave(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finishSave('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80');
+      }
+    }
+
+    // ==========================================
+    // PAGE 8: SETTINGS
+    // ==========================================
+    function renderSettings() {
+      return `
+        <div class="animate-fade-slide max-w-3xl space-y-6">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold">Settings ⚙️</h2>
+            <p class="text-sm text-stone-500 dark:text-stone-400">Sesuaikan ruang pribadimu agar terasa paling nyaman.</p>
+          </div>
+
+          <!-- Profile & Hybrid Sync Status -->
+          <div class="bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card space-y-4">
+            <h3 class="font-serif text-lg font-bold">Profil & Akun Personal 🌷</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Nama Panggilan</label>
+                <input type="text" value="${appData.settings.userName}" onchange="appData.settings.userName=this.value.trim()||'My'; saveData(false); applySettingsUI()" class="w-full bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Format Waktu</label>
+                <select onchange="appData.settings.timeFormat=this.value; saveData(false)" class="w-full bg-cream dark:bg-darkbg border border-sand dark:border-darkborder rounded-xl px-3.5 py-2.5 text-sm">
+                  <option value="24" ${appData.settings.timeFormat === '24' ? 'selected' : ''}>24 Jam (16.30)</option>
+                  <option value="12" ${appData.settings.timeFormat === '12' ? 'selected' : ''}>12 Jam (4:30 PM)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appearance & Soft Palette -->
+          <div class="bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card space-y-4">
+            <h3 class="font-serif text-lg font-bold">Tampilan & Palet Warna 🎨</h3>
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-sand/60 dark:border-darkborder">
+              <div>
+                <p class="text-sm font-medium">Mode Tampilan</p>
+                <p class="text-xs text-stone-500">Pilih nuansa terang yang hangat atau gelap yang tenang</p>
+              </div>
+              <button onclick="toggleTheme()" class="px-4 py-2 rounded-2xl bg-beige dark:bg-darkbg text-xs font-semibold">
+                ${appData.settings.theme === 'dark' ? '☀️ Beralih ke Light Mode' : '🌙 Beralih ke Dark Mode'}
+              </button>
+            </div>
+
+            <div>
+              <p class="text-sm font-medium mb-2.5">Aksen Warna Soft Minimalist</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button onclick="setPalette('sage')" class="p-3.5 rounded-2xl border text-left flex items-center gap-3 ${appData.settings.palette === 'sage' ? 'border-[#6B8E7E] bg-[#DCE5E0]/40' : 'border-sand dark:border-darkborder'}">
+                  <span class="w-6 h-6 rounded-full bg-[#6B8E7E]"></span>
+                  <div>
+                    <p class="text-xs font-bold">Sage & Cream</p>
+                    <p class="text-[10px] text-stone-500">Calming & fresh</p>
+                  </div>
+                </button>
+                <button onclick="setPalette('rose')" class="p-3.5 rounded-2xl border text-left flex items-center gap-3 ${appData.settings.palette === 'rose' ? 'border-[#B87D88] bg-[#F4E4E7]/40' : 'border-sand dark:border-darkborder'}">
+                  <span class="w-6 h-6 rounded-full bg-[#B87D88]"></span>
+                  <div>
+                    <p class="text-xs font-bold">Dusty Pink</p>
+                    <p class="text-[10px] text-stone-500">Warm & gentle</p>
+                  </div>
+                </button>
+                <button onclick="setPalette('olive')" class="p-3.5 rounded-2xl border text-left flex items-center gap-3 ${appData.settings.palette === 'olive' ? 'border-[#6C7A5C] bg-[#E3E7DF]/40' : 'border-sand dark:border-darkborder'}">
+                  <span class="w-6 h-6 rounded-full bg-[#6C7A5C]"></span>
+                  <div>
+                    <p class="text-xs font-bold">Warm Olive</p>
+                    <p class="text-[10px] text-stone-500">Earthy & grounded</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reminders & Backup -->
+          <div class="bg-white dark:bg-darkcard rounded-3xl p-6 border border-sand/80 dark:border-darkborder shadow-card space-y-4">
+            <h3 class="font-serif text-lg font-bold">Pengingat & Backup Data 💾</h3>
+            <div class="flex items-center justify-between pb-3 border-b border-sand/60 dark:border-darkborder">
+              <div>
+                <p class="text-sm font-medium">Pengingat Lembut Kegiatan & Jurnal</p>
+                <p class="text-xs text-stone-500">Menampilkan banner pengingat halus tanpa suara mengganggu</p>
+              </div>
+              <input type="checkbox" class="custom-check" ${appData.settings.reminders ? 'checked' : ''} onchange="appData.settings.reminders=this.checked; saveData(false)" />
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-2xl accent-bg text-white text-xs font-semibold flex items-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i> Ekspor Backup (.JSON)
+              </button>
+              <label class="px-4 py-2.5 rounded-2xl bg-beige dark:bg-darkbg text-xs font-semibold flex items-center gap-2 cursor-pointer">
+                <i data-lucide="upload" class="w-4 h-4"></i> Pulihkan dari File
+                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+              </label>
+              <button onclick="confirmResetModal()" class="px-4 py-2.5 rounded-2xl border border-rose-300 text-rose-600 text-xs font-semibold ml-auto">
+                Reset Data Awal
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setPalette(p) {
+      appData.settings.palette = p;
+      saveData(false);
+      applySettingsUI();
+      renderCurrentPage();
+    }
+
+    function exportBackupJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", `my-journey-backup-${getTodayISO()}.json`);
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast('File backup berhasil diunduh 🌷');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.settings && parsed.schedules) {
+            appData = parsed;
+            saveData(false);
+            applySettingsUI();
+            renderCurrentPage();
+          } else {
+            showToast('Format file backup tidak sesuai.', 'error');
+          }
+        } catch (err) {
+          showToast('Gagal membaca file JSON.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetModal() {
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="font-serif text-xl font-bold">Mulai Lembaran Baru? 🌱</h3>
+          <p class="text-xs text-stone-500 leading-relaxed">Ini akan mengembalikan seluruh data ke contoh awal. Sebaiknya unduh backup JSON terlebih dahulu jika kamu ingin menyimpan catatanmu.</p>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-beige dark:bg-darkbg text-sm">Batal</button>
+            <button onclick="executeReset()" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-sm font-medium">Ya, Reset Data</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeReset() {
+      appData = JSON.parse(JSON.stringify(defaultData));
+      saveData(true);
+      closeModal();
+      applySettingsUI();
+      renderCurrentPage();
+      showToast('Lembaran baru siap dimulai 🌷');
+    }
+
+    // ==========================================
+    // GENTLE REMINDER SYSTEM
+    // ==========================================
+    function checkGentleReminder() {
+      if (!appData.settings.reminders) return;
+      const today = getTodayISO();
+      const upcoming = appData.schedules.find(s => s.date === today && !s.done);
+      if (upcoming) {
+        const banner = document.getElementById('reminder-banner');
+        const txt = document.getElementById('reminder-text');
+        txt.textContent = `Pengingat lembut: "${upcoming.title}" pukul ${formatTime(upcoming.startTime)}. Lakukan dengan tenang ya 🌷`;
+        banner.classList.remove('hidden');
+        lucide.createIcons();
+      }
+    }
+
+    function dismissReminder() {
+      document.getElementById('reminder-banner').classList.add('hidden');
+    }
+
+    // ==========================================
+    // MAIN ROUTER & INITIALIZATION
+    // ==========================================
+    function renderCurrentPage() {
+      const container = document.getElementById('app-content');
+      switch (currentRoute) {
+        case 'dashboard': container.innerHTML = renderDashboard(); break;
+        case 'schedule': container.innerHTML = renderSchedule(); break;
+        case 'goals': container.innerHTML = renderGoals(); break;
+        case 'journal': container.innerHTML = renderJournal(); break;
+        case 'habits': container.innerHTML = renderHabits(); break;
+        case 'progress': container.innerHTML = renderProgress(); break;
+        case 'memories': container.innerHTML = renderMemories(); break;
+        case 'settings': container.innerHTML = renderSettings(); break;
+        default: container.innerHTML = renderDashboard();
+      }
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applySettingsUI();
+      renderNavigation();
+      renderCurrentPage();
+      setTimeout(checkGentleReminder, 2500);
+    });
+  </script>
+</body>
+</html>
